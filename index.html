@@ -1,0 +1,1484 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>日文練習帳</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Noto+Sans+JP:wght@400;600&family=Noto+Sans+TC:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, encouraging study notebook; one obvious next step on every screen
+   IDEA: a Japanese practice workbook: 田字格 practice squares, red-pen ○ marks, short graded drills
+   PICTURE: today's mini drill on the home sheet; inside units, the content itself
+   COLOUR and TYPE: indigo cover band, white paper, vermilion red pen; Klee One for characters, Noto Sans TC for UI
+   LAYOUT: cover band with five tabs; each unit = content + one red "小練習" button; drills open full-focus */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1525);--ink:light-dark(#1a1e29,#e8ebf1);--mute:light-dark(#596173,#9ba4b6);
+--ind:light-dark(#1f3b66,#3a5d96);--indd:light-dark(#18305a,#121f3a);--cell:light-dark(#f1f4f9,#162036);
+--line:light-dark(#d3dae8,#2a3753);--guide:light-dark(#dde3ee,#24314c);--shu:light-dark(#cf3720,#ff6b52);
+--card:light-dark(#ffffff,#121b2e);--ok:light-dark(#16a34a,#4ade80);--okbg:light-dark(#eafaf0,#10301f);--ng:light-dark(#dc2626,#f87171);--ngbg:light-dark(#fdeeee,#3a1717);--warn:light-dark(#fff2ee,#35201c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+[lang=ja]{font-family:"Noto Sans JP","Noto Sans TC",sans-serif}
+.kk{font-family:"Klee One","Noto Sans JP",serif;font-weight:600}
+button{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--shu);outline-offset:2px}
+header{background:var(--indd);color:#fff;padding:20px max(5vw,16px) 0}
+.brand{display:flex;align-items:center;gap:14px;max-width:1100px;margin:auto}
+.seal{width:44px;height:44px;flex:none;background:var(--shu);color:#fff;display:grid;place-items:center;border-radius:7px;font:600 26px/1 "Klee One",serif;transform:rotate(-5deg);box-shadow:0 2px 0 rgba(0,0,0,.25)}
+h1{font:600 clamp(24px,4vw,32px)/1.05 "Klee One","Noto Sans TC",serif;margin:0}
+.sync{margin-left:auto;display:inline-flex;align-items:center;gap:8px;font-size:13px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.1);color:#e3e9f5;white-space:nowrap}
+.sync::before{content:"";width:8px;height:8px;border-radius:50%;background:#9fb0cc}
+.sync[data-s=ok]::before{background:#6fd39b}.sync[data-s=warn]::before{background:#ffb35c}.sync[data-s=busy]::before{background:#cfd8ea}
+nav.tabs{display:flex;gap:2px;max-width:1100px;margin:16px auto 0;overflow-x:auto;scrollbar-width:none}
+.tab{flex:none;border:0;background:transparent;color:#d4ddf0;font-weight:600;padding:12px 20px;border-radius:12px 12px 0 0;cursor:pointer;min-height:48px;font-size:17px}
+.tab:hover{background:rgba(255,255,255,.08)}
+.tab[aria-selected=true]{background:var(--bg);color:var(--ink)}
+main{box-sizing:content-box;max-width:1100px;margin:auto;padding:28px max(5vw,16px) 72px}
+[hidden]{display:none!important}
+h2{font-size:clamp(24px,3vw,30px);line-height:1.15;margin:0 0 6px}
+h3{font-size:18px;margin:0}
+.lede{color:var(--mute);margin:0 0 20px;max-width:62ch}
+.muted{color:var(--mute)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+.center{justify-content:center}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.seg button{border:0;background:transparent;padding:10px 18px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ind);color:#fff}
+.btn{border:1px solid var(--line);background:var(--card);padding:10px 18px;border-radius:12px;min-height:44px;font-weight:600;cursor:pointer;display:inline-flex;gap:8px;align-items:center;justify-content:center;text-decoration:none;color:var(--ink)}
+.btn:hover{border-color:var(--ind)}
+.btn.pri{background:var(--shu);border-color:var(--shu);color:#fff}
+.btn.pri .kb{color:#fff;border-color:rgba(255,255,255,.5)}
+.btn.lg{font-size:19px;padding:14px 28px;min-height:56px;border-radius:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}
+.chip:hover{border-color:var(--ind)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.banner{background:var(--warn);border:1px solid var(--shu);border-radius:12px;padding:12px 16px;margin-bottom:18px;font-size:15px}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,32px);position:relative;box-shadow:0 1px 0 var(--line),0 12px 30px -24px rgba(20,30,60,.35)}
+/* practice squares */
+.sq{position:relative;aspect-ratio:1;background:var(--cell);border:1px solid var(--line);border-radius:10px;display:grid;place-items:center;color:var(--ink);padding:0}
+.sq::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(var(--guide),var(--guide)) center/1px 100% no-repeat,linear-gradient(var(--guide),var(--guide)) center/100% 1px no-repeat}
+button.sq{cursor:pointer;transition:transform .12s}
+button.sq:hover{border-color:var(--ind)}
+button.sq:active{transform:scale(.96)}
+.sq>*{position:relative}
+.sq .kk{font-size:clamp(24px,5vw,36px);line-height:1}
+button.sq>.kk{top:-7px}
+.sq small{position:absolute;bottom:3px;left:0;right:0;text-align:center;font-size:13px;color:var(--mute)}
+.sq.empty{background:transparent;border-style:dashed;opacity:.35}.sq.empty::before{display:none}
+.sq.hit{border-color:var(--shu);box-shadow:inset 0 0 0 2px var(--shu)}
+/* home */
+.hero{margin-bottom:28px}
+.hero h2{font-size:clamp(28px,4vw,40px)}
+.hero .lede{font-size:17px}
+.hline{margin:14px 0 0;color:var(--mute);font-size:15px}
+.hstat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.hs{background:var(--cell);border-radius:14px;padding:16px}
+.hs b{display:block;font-size:clamp(30px,4vw,40px);line-height:1.1;font-variant-numeric:tabular-nums}
+.hs span{font-size:14px;color:var(--mute)}
+.units{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px;margin:12px 0 28px}
+.unit{display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 14px;align-items:center;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);text-decoration:none}
+.unit:hover{border-color:var(--ind)}
+.unit .sq{grid-row:span 2;width:64px}.unit .sq .kk{font-size:34px}
+.unit b{font-size:18px;align-self:end}.unit span.d{font-size:14px;color:var(--mute);align-self:start}
+.more summary{cursor:pointer;font-weight:700;font-size:18px;min-height:44px;display:flex;align-items:center}
+.more[open] summary{margin-bottom:12px}
+/* kana */
+#kTable{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:0 48px;align-items:start}
+.ghead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:22px 0 10px}
+.kg{display:grid;gap:8px;max-width:600px}
+.kg.c5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.kg.c3{grid-template-columns:repeat(3,minmax(0,1fr));max-width:380px}
+.kg.c3 .kk{font-size:clamp(22px,4vw,30px)}
+.weak{margin-top:28px}
+.gbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.romaji{text-align:center;font:600 clamp(64px,16vw,104px)/1.1 system-ui,sans-serif;letter-spacing:.02em;margin:12px 0 10px;color:var(--ind)}
+:root:not([data-theme=light]) .romaji{color:light-dark(var(--ind),var(--ink))}
+/* kanji */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:24px;align-items:start}
+.kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:8px}
+.kgrid .kk{font-size:32px}
+.kgrid .sq[aria-pressed=true]{background:var(--ind);color:#fff;border-color:var(--ind)}
+.kgrid .sq[aria-pressed=true]::before{opacity:.25}
+aside.sheet{position:sticky;top:12px}
+.search{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-height:44px;flex:1;max-width:380px}
+.kgrid .sq.n4::after{content:attr(data-lv);position:absolute;top:3px;right:5px;font-size:10px;color:var(--mute);font-family:system-ui,sans-serif}
+.kgrid .sq[aria-pressed=true]::after{color:#dfe6f3}
+.lvtag{text-align:center;color:var(--mute);font-size:14px;margin:0}
+.btn:disabled{opacity:.5;cursor:default}
+.jd .big{width:140px;margin:0 auto 8px}.jd .big .kk{font-size:92px}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:14px 0}
+dt{color:var(--mute);font-size:14px;padding-top:3px}dd{margin:0;font-size:18px}
+.ex{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line);align-items:start}
+.ex .jp{font-size:20px;line-height:1.5}.ex .kana{font-size:14px;color:var(--mute)}
+.say{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--cell);color:var(--ind);display:grid;place-items:center;cursor:pointer;padding:0}
+:root:not([data-theme=light]) .say{color:light-dark(var(--ind),var(--ink))}
+.say svg{width:20px;height:20px}
+.say.sm{width:36px;height:36px;display:inline-grid;vertical-align:middle;margin-right:6px}
+/* grammar */
+.g.two{grid-template-columns:minmax(0,270px) minmax(0,1fr)}
+.glist{display:flex;flex-direction:column;gap:4px;position:sticky;top:12px}
+.glist button{text-align:left;border:0;background:transparent;padding:10px 12px;border-radius:10px;cursor:pointer;min-height:44px}
+.glist button:hover{background:var(--cell)}
+.glist button[aria-pressed=true]{background:var(--ind);color:#fff}
+.glist small{display:block;font-size:13px;opacity:.75}
+.gt{font-size:clamp(24px,3vw,30px);margin:0 0 4px}
+.pat{font-size:19px;background:var(--cell);border-radius:12px;padding:12px 16px;margin:0 0 14px}
+h4{margin:22px 0 4px;font-size:16px;color:var(--mute)}
+/* listening cards */
+.lcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.lc{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.lc .ic{width:56px;height:56px;border-radius:50%;background:var(--ind);color:#fff;display:grid;place-items:center;grid-row:span 2}
+.lc .ic svg{width:24px;height:24px}
+.lc b{font-size:18px}.lc .d{font-size:14px;color:var(--mute);grid-column:2}
+.lc .btn{grid-row:1/span 2;grid-column:3}
+/* drill overlay */
+#ov{position:fixed;inset:0;z-index:10;background:rgba(8,14,28,.55);display:grid;place-items:center;padding:20px}
+.ovp{width:min(720px,100%);max-height:calc(100vh - 40px);overflow:auto;background:var(--bg);border-radius:20px;box-shadow:0 30px 80px -20px rgba(0,0,0,.5)}
+.ovh{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 20px 12px;position:sticky;top:0;background:var(--bg);z-index:2}
+.ovh b{font-size:17px}.ovh .sp{flex:1}
+.seg.tiny button{padding:6px 12px;min-height:36px;font-size:14px}
+.pbar{height:6px;background:var(--cell);margin:0 20px;border-radius:3px;overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--shu);width:0;transition:width .3s}
+.ovb{margin:16px 20px 20px;box-shadow:none}
+.big{width:min(220px,58vw);margin:0 auto 12px}
+.big .kk{font-size:clamp(88px,23vw,124px)}
+.big.play{color:var(--ind)}.big.play svg{width:40%;height:40%}
+.qcap{text-align:center;color:var(--mute);margin:0 0 18px}
+.word{text-align:center;margin:8px 0 6px}.word .kk{font-size:clamp(52px,12vw,80px);line-height:1.15}
+.sent{font-size:clamp(20px,3.2vw,26px);text-align:center;margin:14px 0 6px;line-height:1.7}
+.blank{display:inline-block;min-width:2.4em;border-bottom:3px solid var(--shu);margin:0 4px}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.choices.wide{grid-template-columns:minmax(0,1fr)}
+.ch{display:flex;align-items:center;gap:12px;text-align:left;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);font-size:18px;min-height:58px;cursor:pointer}
+.ch:hover:not(:disabled){border-color:var(--ind)}
+.ch:disabled{cursor:default}
+.ch .big2{font-size:30px;line-height:1}
+.ch.right{border-color:var(--ok);background:var(--okbg);box-shadow:inset 0 0 0 2px var(--ok)}
+.ch.wrong{border-color:var(--ng);background:var(--ngbg);box-shadow:inset 0 0 0 2px var(--ng)}
+.ch:disabled:not(.right):not(.wrong){opacity:.55}
+.ans.ok{border-color:var(--ok);background:var(--okbg);box-shadow:inset 0 0 0 2px var(--ok)}.ans.ng{border-color:var(--ng);background:var(--ngbg);box-shadow:inset 0 0 0 2px var(--ng)}
+.kb{font-size:13px;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:0 6px;flex:none;line-height:1.6;font-family:system-ui,sans-serif}
+.fb{margin-top:16px}
+.fb p{margin:0 0 8px}
+.okt{color:var(--ok)}.ngt{color:var(--ng)}
+.note{margin:0 0 14px;padding:12px 14px;background:var(--cell);border-radius:12px}
+.playbig{width:120px;height:120px;border-radius:50%;background:var(--ind);color:#fff;border:0;display:grid;place-items:center;margin:4px auto 14px;cursor:pointer;box-shadow:0 0 0 10px var(--cell)}
+.playbig svg{width:46px;height:46px}
+.playbig:active{transform:scale(.96)}
+.ansrow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.ans{font:inherit;font-size:20px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);width:min(220px,100%);min-height:50px;text-align:center}
+.tips{font-size:14px;color:var(--mute);text-align:center;margin:14px 0 0}
+.stamp{position:absolute;top:16px;right:18px;width:80px;height:80px;border-radius:50%;border:7px solid var(--ok);opacity:.85;pointer-events:none;animation:stamp .32s ease-out}
+.stamp.ng{border:0;border-radius:0;color:var(--ng);font:600 76px/80px "Klee One",serif;text-align:center;opacity:.75}
+@keyframes stamp{from{transform:scale(1.7) rotate(-12deg);opacity:0}}
+.result{text-align:center}
+.mtag{margin:0 0 6px;font-size:15px;line-height:1.5;padding-right:70px}
+.sent.sm{font-size:19px;text-align:left}
+.ul{text-decoration-thickness:2px;text-underline-offset:5px;text-decoration-color:var(--shu)}
+.slot{display:inline-block;width:2.6em;border-bottom:2px solid var(--ink);margin:0 4px;vertical-align:baseline;height:1.1em}
+.slot.star{border-color:var(--shu);color:var(--shu);text-align:center;font-weight:700}
+.passage{background:var(--cell);border-radius:12px;padding:16px 18px;font-size:18px;line-height:1.9;margin:10px 0 8px}
+.rv{padding:12px 0;border-top:1px solid var(--line)}.rv:first-of-type{border-top:0}
+.cats{max-width:420px;margin:16px auto 0;text-align:left}
+.catr{display:grid;grid-template-columns:6em minmax(0,1fr) 3.5em;gap:10px;align-items:center;padding:6px 0;font-size:15px}
+.catr .tr{height:10px;background:var(--cell);border-radius:5px;overflow:hidden}.catr .tr i{display:block;height:100%;background:var(--shu)}
+.catr span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.score{font:600 clamp(56px,12vw,84px)/1 "Klee One",serif;margin:10px 0 4px;color:var(--shu)}
+.score small{font-size:.4em;color:var(--mute)}
+.rlist{text-align:left;margin:20px 0}
+.rlist .ex:first-child{border-top:0}
+/* import */
+.imp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
+.form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.form label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+.form .full{grid-column:1/-1}
+.form input,.form select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
+textarea{width:100%;min-height:200px;resize:vertical;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--cell);border-radius:12px;padding:14px;font-size:14px;margin:0 0 12px;max-height:260px;overflow:auto}
+.deck{border-top:1px solid var(--line);padding:12px 0}
+.deck summary{cursor:pointer;min-height:36px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.deck .dl{max-height:340px;overflow:auto;margin:8px 0}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-size:15px;z-index:20;max-width:90vw}
+@media(max-width:860px){.two,.g.two,.imp,.hero,.lcards{grid-template-columns:minmax(0,1fr)}aside.sheet{position:static}
+.glist{position:static;flex-direction:row;overflow-x:auto;padding-bottom:4px}.glist button{flex:none}.glist small{display:none}}
+@media(max-width:600px){.tab{padding:10px 11px;font-size:16px}nav.tabs{gap:0}header{padding-left:12px;padding-right:12px}.sync{font-size:12px;padding:5px 10px}.choices{grid-template-columns:minmax(0,1fr)}.ch{font-size:17px}
+#ov{padding:0}.ovp{max-height:100vh;height:100%;border-radius:0}.ovb{margin:12px}
+.stamp{width:56px;height:56px;border-width:5px;top:10px;right:10px}.stamp.ng{font-size:52px;line-height:56px}
+.form{grid-template-columns:repeat(2,minmax(0,1fr))}.kg{gap:5px}
+.lc{grid-template-columns:48px minmax(0,1fr)}.lc .ic{width:48px;height:48px}.lc .btn{grid-row:auto;grid-column:1/-1;margin-top:8px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><div class="seal" aria-hidden="true">練</div><h1>日文練習帳</h1><span class="sync" id="sync" data-s="busy" role="status">連線中…</span></div>
+  <nav class="tabs" aria-label="單元">
+    <button class="tab" data-v="home">首頁</button>
+    <button class="tab" data-v="kana">假名</button>
+    <button class="tab" data-v="kanji">漢字</button>
+    <button class="tab" data-v="grammar">文法</button>
+    <button class="tab" data-v="listening">聽力</button>
+    <button class="tab" data-v="mock">JLPT</button>
+  </nav>
+</header>
+<main>
+<section id="home">
+  <div class="sheet hero">
+    <div>
+      <h2>今天練一點日文</h2>
+      <p class="lede">10 題，大約 3 分鐘，各單元都會考到一點。</p>
+      <button class="btn pri lg" id="hDaily">開始今日小練習</button>
+      <p class="hline" id="hLine"></p>
+    </div>
+  </div>
+  <h3>或挑一個單元</h3>
+  <div class="units">
+    <a class="unit" href="#kana"><span class="sq"><span class="kk" lang="ja">あ</span></span><b>假名</b><span class="d">五十音表</span></a>
+    <a class="unit" href="#kanji"><span class="sq"><span class="kk" lang="ja">字</span></span><b>漢字</b><span class="d">N5–N3，612 字</span></a>
+    <a class="unit" href="#grammar"><span class="sq"><span class="kk" lang="ja">は</span></span><b>文法</b><span class="d">18 個句型</span></a>
+    <a class="unit" href="#listening"><span class="sq"><span class="kk" lang="ja">耳</span></span><b>聽力</b><span class="d">單字、句子、數字</span></a>
+    <a class="unit" href="#mock"><span class="sq"><span class="kk" lang="ja">試</span></span><b>JLPT</b><span class="d">N5 模擬題</span></a>
+  </div>
+</section>
+
+<section id="kana" hidden>
+  <h2>假名</h2>
+  <p class="lede">點格子聽發音，看熟一組就按旁邊的按鈕練習。</p>
+  <div class="vwarn banner" hidden></div>
+  <div class="bar"><div class="seg" id="kScript"><button data-v="h">平假名</button><button data-v="k">片假名</button></div></div>
+  <div id="kTable"></div>
+  <div class="weak" id="kWeak"></div>
+</section>
+
+<section id="kanji" hidden>
+  <h2>漢字</h2>
+  <p class="lede">點一個字看讀音和例詞。</p>
+  <div class="bar">
+    <div class="seg" id="jLv"><button data-v="N5">N5</button><button data-v="N4">N4</button><button data-v="N3">N3</button></div>
+    <input class="search" id="jQ" type="search" placeholder="搜尋" aria-label="搜尋漢字、讀音或中文">
+    <button class="btn pri" id="jPrac">小練習</button>
+  </div>
+  <div class="two">
+    <div class="kgrid" id="jGrid"></div>
+    <aside class="sheet" id="jDet"></aside>
+  </div>
+</section>
+
+<section id="grammar" hidden>
+  <h2>文法</h2>
+  <p class="lede">一個一個讀，讀完做 3 題小練習。</p>
+  <div class="two g">
+    <nav class="glist" id="gList" aria-label="文法列表"></nav>
+    <article class="sheet" id="gDet"></article>
+  </div>
+</section>
+
+<section id="listening" hidden>
+  <h2>聽力</h2>
+  <p class="lede">每次 5 題，聽不清楚可以一直重播。</p>
+  <div class="vwarn banner" hidden></div>
+  <div class="lcards" id="lCards"></div>
+  <details class="sheet more" style="margin-top:32px">
+    <summary>用 Gemini 增加題目</summary>
+    <p class="lede" style="margin-bottom:16px">想練特定主題（旅行、餐廳、面試……）：複製下面的提示詞貼到 Gemini，再把它的回答貼回右邊。匯入後會變成上面的新卡片，也會同步到你的其他裝置。</p>
+    <div class="imp">
+      <div>
+        <div class="form">
+          <label class="full">主題<input id="iTopic" value="旅行與交通"></label>
+          <label>程度<select id="iLv"><option>N5</option><option selected>N4</option><option>N3</option><option>N2</option></select></label>
+          <label>單字數<select id="iNv"><option>20</option><option selected>30</option><option>50</option></select></label>
+          <label>例句數<select id="iNs"><option selected>10</option><option>20</option><option>30</option></select></label>
+        </div>
+        <pre id="iPrompt"></pre>
+        <div class="bar"><button class="btn pri" id="iCopy">複製提示詞</button><a class="btn" href="https://gemini.google.com/app" target="_blank" rel="noopener">開啟 Gemini</a></div>
+      </div>
+      <div>
+        <textarea id="iText" aria-label="貼上 Gemini 的回答" placeholder="把 Gemini 回覆的內容整段貼在這裡"></textarea>
+        <div class="bar" style="margin-top:12px"><button class="btn pri" id="iGo">匯入</button><span id="iMsg" class="muted" aria-live="polite"></span></div>
+        <div id="iDecks"></div>
+      </div>
+    </div>
+  </details>
+</section>
+
+<section id="mock" hidden>
+  <h2>JLPT</h2>
+  <p class="lede">照 N5 官方題型自編的原創題（不是考古題）。</p>
+  <div class="sheet">
+    <h3 style="font-size:22px">N5 模擬小考</h3><p class="muted" style="margin:6px 0 16px">20 題，做完會顯示各科分數。</p><button class="btn pri lg" id="mFull">開始</button>
+  </div>
+  <h3 style="margin:28px 0 12px">只練一種題型</h3>
+  <div class="chips" id="mCards"></div>
+  <p class="muted" style="font-size:14px;margin-top:22px">想看官方題目：<a href="https://www.jlpt.jp/e/samples/forlearners.html" target="_blank" rel="noopener">JLPT 官方「問題例」</a>，每種題型各一題，附聽力音檔。想要更多題可以買官方的「公式問題集」。</p>
+</section>
+</main>
+
+<div id="ov" hidden role="dialog" aria-modal="true" aria-labelledby="ovT">
+  <div class="ovp">
+    <div class="ovh"><b id="ovT"></b><span id="ovN" class="muted"></span><span class="sp"></span>
+      <div class="seg tiny" id="ovRate"><button data-v="0.7">慢速</button><button data-v="0.95">正常</button></div>
+      <button class="btn" id="ovX">結束</button></div>
+    <div class="pbar"><i id="ovBar"></i></div>
+    <div class="sheet ovb"><div id="ovB"></div></div>
+  </div>
+</div>
+<div id="toast" hidden role="status"></div>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const rnd=a=>a[Math.random()*a.length|0];
+const ri=(a,b)=>a+(Math.random()*(b-a+1)|0);
+const SPK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 9v6h4l5 4.5v-15L7.5 9z" fill="currentColor"/><path d="M15.5 8.6a4.5 4.5 0 0 1 0 6.8M18 6a8 8 0 0 1 0 12" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round"/></svg>';
+
+/* ---------- storage & stats ---------- */
+const KEY='jp-study-v1';
+let S={day:'',dAns:0,dOk:0,ans:0,ok:0,streak:0,daily:'',miss:{},rate:0.95,imp:[]};
+try{const r=localStorage.getItem(KEY);if(r)Object.assign(S,JSON.parse(r))}catch(e){}
+if(!Array.isArray(S.imp))S.imp=[];if(S.rate!==0.7)S.rate=0.95;
+const saveLocal=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const save=()=>{S.upd=Date.now();saveLocal();typeof schedulePush==='function'&&schedulePush()};
+const dstr=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+const today=()=>dstr(new Date()),yday=()=>{const d=new Date();d.setDate(d.getDate()-1);return dstr(d)};
+function record(ok){
+  const t=today();
+  if(S.day!==t){S.streak=S.day===yday()?(S.streak||0)+1:1;S.day=t;S.dAns=0;S.dOk=0}
+  S.dAns++;S.ans++;if(ok){S.dOk++;S.ok++}save();
+}
+function drawHome(){
+  const t=S.day===today();
+  const st=(t||S.day===yday())?S.streak:0,d=S.daily===today();
+  $('#hLine').textContent=(d?'今天已完成 ・ ':'')+(st?`連續 ${st} 天 ・ `:'')+(t&&S.dAns?`今天 ${S.dAns} 題，答對 ${Math.round(S.dOk/S.dAns*100)}%`:'今天還沒練習');
+  $('#hDaily').textContent=d?'再練一次':'開始今日小練習';
+  drawWeak();
+}
+function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,2800)}
+
+/* ---------- speech ---------- */
+const syn=window.speechSynthesis;let jaV=null,vChecked=false;
+function pickV(){
+  if(syn){const vs=syn.getVoices();if(vs.length)vChecked=true;
+    jaV=vs.find(v=>/^ja/i.test(v.lang)&&/Google|Kyoko|O-?ren|Nanami|Haruka|Ayumi/i.test(v.name))||vs.find(v=>/^ja/i.test(v.lang))||null}
+  const show=!syn||(vChecked&&!jaV);
+  $$('.vwarn').forEach(b=>{b.hidden=!show;b.textContent=!syn?'這個瀏覽器不支援語音播放，請改用 Chrome、Edge 或 Safari。':'找不到日文語音，發音可能不正確。Windows：設定 → 時間與語言 → 語音，新增「日文」；Android：在 Google 文字轉語音裡下載日文；iPhone／Mac 通常已內建。'});
+}
+if(syn){try{syn.addEventListener('voiceschanged',pickV)}catch(e){syn.onvoiceschanged=pickV}pickV();setTimeout(()=>{vChecked=true;pickV()},2500)}else pickV();
+function say(t){
+  if(!syn){toast('這個瀏覽器不支援語音播放');return}
+  try{syn.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';if(jaV)u.voice=jaV;u.rate=S.rate;syn.speak(u)}catch(e){toast('無法播放語音')}
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-say]');if(!b)return;say(b.dataset.say);
+  if(b.classList.contains('sq')&&!b.classList.contains('play')){b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),500)}
+});
+function seg(id,val,cb){const el=$('#'+id);const set=v=>$$('button',el).forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===String(v)));set(val);
+  el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;set(b.dataset.v);cb(b.dataset.v)})}
+const exRow=(jp,kana,zh)=>`<div class="ex"><button class="say" data-say="${esc(jp)}" aria-label="播放">${SPK}</button><div><div class="jp" lang="ja">${esc(jp)}</div><div class="kana" lang="ja">${esc(kana)}</div><div>${esc(zh)}</div></div></div>`;
+function distinct(pool,t,key,n=3){const out=[],seen=new Set([t[key]]);for(const o of shuf(pool)){if(!seen.has(o[key])){seen.add(o[key]);out.push(o)}if(out.length===n)break}return out}
+
+/* ---------- drill runner (overlay) ---------- */
+let R=null,T=0;
+function startSet(title,make,onDone){
+  const qs=make();if(!qs.length){toast('這裡的題目還不夠出題');return}
+  R={title,make,onDone,qs,i:0,ok:0,wrong:[],log:[],key:null};
+  $('#ovT').textContent=title;$('#ov').hidden=false;document.body.style.overflow='hidden';renderQ();
+}
+function closeSet(){clearTimeout(T);$('#ov').hidden=true;document.body.style.overflow='';try{syn&&syn.cancel()}catch(e){}R=null;drawHome()}
+$('#ovX').onclick=closeSet;
+$('#ov').addEventListener('click',e=>{if(e.target.id==='ov')closeSet()});
+seg('ovRate',S.rate,v=>{S.rate=+v;save()});
+document.addEventListener('keydown',e=>{if(!R)return;if(e.key==='Escape'){closeSet();return}
+  if(e.target.matches('input,textarea,select')||e.metaKey||e.ctrlKey||e.altKey)return;R.key&&R.key(e)});
+function stamp(ok){const host=$('#ovB').parentNode;$$('.stamp',host).forEach(s=>s.remove());const s=document.createElement('span');s.className='stamp'+(ok?'':' ng');s.setAttribute('aria-hidden','true');if(!ok)s.textContent='✕';host.appendChild(s)}
+function renderQ(){
+  clearTimeout(T);$$('.stamp',$('#ovB').parentNode).forEach(s=>s.remove());
+  const q=R.qs[R.i],last=R.i===R.qs.length-1;
+  $('#ovN').textContent=`第 ${R.i+1} / ${R.qs.length} 題`;$('#ovBar').style.width=(R.i/R.qs.length*100)+'%';
+  const res=ok=>{record(ok);stamp(ok);R.log.push({cat:q.cat,ok});if(ok)R.ok++;else R.wrong.push(q.review)};
+  const next=()=>{clearTimeout(T);if(!R)return;R.i++;R.i<R.qs.length?renderQ():result()};
+  (q.kind==='in'?runIn:runMC)($('#ovB'),q,res,next,last?'看成績':'下一題');
+  $('.ovp').scrollTop=0;
+}
+function feedback(fb,ok,q,next,label){
+  fb.innerHTML=`<p>${ok?'<b class="okt">答對了！</b>':'<b class="ngt">答錯了</b>'+(q.kind==='in'?'':'，綠色的是正確答案。')}</p>${q.note?`<div class="note">${q.note}</div>`:''}<button class="btn pri nx">${label} <span class="kb">Enter</span></button>`;
+  $('.nx',fb).onclick=next;
+}
+function runMC(box,q,res,next,label){
+  const ord=shuf(q.choices.map((c,i)=>i)),ans=ord.indexOf(0);
+  box.innerHTML=`<div class="qhead">${q.head}</div><div class="choices${q.wide?' wide':''}">${ord.map((ci,i)=>`<button class="ch"><span class="kb">${i+1}</span><span${q.lang?` lang="${q.lang}"`:''} class="${q.cls||''}">${esc(q.choices[ci])}</span></button>`).join('')}</div><div class="fb" aria-live="polite"></div>`;
+  const btns=$$('.ch',box),fb=$('.fb',box);let done=false;
+  const pick=i=>{if(done)return;done=true;const ok=i===ans;
+    btns.forEach((b,j)=>{b.disabled=true;if(j===ans)b.classList.add('right');else if(j===i)b.classList.add('wrong')});
+    res(ok);q.after&&q.after(ok);feedback(fb,ok,q,next,label);
+    if(ok&&q.auto&&label==='下一題'){const r=R;T=setTimeout(()=>{if(R===r)next()},q.auto)}};
+  btns.forEach((b,i)=>b.onclick=()=>pick(i));
+  R.key=e=>{const n=+e.key;if(!done&&n>=1&&n<=btns.length){e.preventDefault();pick(n-1)}else if(done&&e.key==='Enter'){e.preventDefault();next()}};
+  q.init&&q.init();
+}
+function runIn(box,q,res,next,label){
+  box.innerHTML=`<div class="qhead">${q.head}</div><form class="ansrow"><input class="ans" inputmode="${q.im||'text'}" autocomplete="off" aria-label="你的答案" placeholder="${q.ph||''}"><button class="btn pri">確認</button></form><div class="fb" aria-live="polite"></div>${q.tips?`<p class="tips">${q.tips}</p>`:''}`;
+  const inp=$('input',box),fb=$('.fb',box);let done=false;
+  try{inp.focus({preventScroll:true})}catch(e){}
+  $('form',box).addEventListener('submit',e=>{e.preventDefault();
+    if(done){next();return}const v=inp.value.trim();if(!v){toast('先輸入答案');return}
+    done=true;inp.disabled=true;const ok=q.check(v);inp.classList.add(ok?'ok':'ng');res(ok);feedback(fb,ok,q,next,label);$('.nx',fb).focus({preventScroll:true})});
+  R.key=e=>{if(done&&e.key==='Enter'){e.preventDefault();next()}};
+  q.init&&q.init();
+}
+function cats(){
+  const g={};R.log.forEach(x=>{if(!x.cat)return;(g[x.cat]=g[x.cat]||[0,0])[1]++;if(x.ok)g[x.cat][0]++});
+  const k=Object.keys(g);if(k.length<2)return'';
+  return`<div class="cats">${k.map(c=>`<div class="catr"><span>${c}</span><span class="tr"><i style="width:${g[c][0]/g[c][1]*100}%"></i></span><span>${g[c][0]}/${g[c][1]}</span></div>`).join('')}</div>`;
+}
+function result(){
+  $('#ovBar').style.width='100%';$('#ovN').textContent='完成';R.key=null;
+  const n=R.qs.length,p=R.ok/n;
+  $$('.stamp',$('#ovB').parentNode).forEach(s=>s.remove());
+  if(p>=.7)stamp(true);
+  if(R.onDone)R.onDone();
+  $('#ovB').innerHTML=`<div class="result"><p class="muted" style="margin:0">${esc(R.title)}</p><div class="score">${R.ok}<small> / ${n}</small></div>${cats()}<p style="font-size:18px">${p===1?'全對！太厲害了。':p>=.7?'很不錯，再練幾次就熟了。':'多練幾次一定會進步，答錯的題目整理在下面。'}</p>${R.wrong.length?`<div class="rlist"><h4 style="margin-top:0">答錯的題目</h4>${R.wrong.join('')}</div>`:''}<div class="bar center"><button class="btn" id="rAgain">再練一次</button><button class="btn pri" id="rOk">完成</button></div></div>`;
+  $('#rAgain').onclick=()=>{const{title,make,onDone}=R;startSet(title,make,onDone)};$('#rOk').onclick=closeSet;
+  R.key=e=>{if(e.key==='Enter'){e.preventDefault();closeSet()}};
+}
+const rev=(jp,kana,zh)=>exRow(jp,kana,zh);
+
+/* ---------- kana ---------- */
+const ROWS_S=[['あいうえお','a i u e o'],['かきくけこ','ka ki ku ke ko'],['さしすせそ','sa shi su se so'],['たちつてと','ta chi tsu te to'],['なにぬねの','na ni nu ne no'],['はひふへほ','ha hi fu he ho'],['まみむめも','ma mi mu me mo'],['や_ゆ_よ','ya _ yu _ yo'],['らりるれろ','ra ri ru re ro'],['わ___を','wa _ _ _ wo'],['ん____','n _ _ _ _']];
+const ROWS_D=[['がぎぐげご','ga gi gu ge go'],['ざじずぜぞ','za ji zu ze zo'],['だぢづでど','da ji zu de do'],['ばびぶべぼ','ba bi bu be bo'],['ぱぴぷぺぽ','pa pi pu pe po']];
+const parse=(rows,g)=>rows.map(([k,r])=>{const rs=r.split(' ');return[...k].map((c,i)=>c==='_'?null:{h:c,r:rs[i],g})});
+const YR=['ky','sh','ch','ny','hy','my','ry','gy','j','by','py'];
+const KT={s:parse(ROWS_S,'s'),d:parse(ROWS_D,'d'),y:[...'きしちにひみりぎじびぴ'].map((b,i)=>['ゃ','ゅ','ょ'].map((sm,j)=>({h:b+sm,r:YR[i]+'auo'[j],g:'y'})))};
+const KANA=Object.values(KT).flat(2).filter(Boolean);
+const KG={s:'清音',d:'濁音・半濁音',y:'拗音'};
+const toKata=s=>s.replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+0x60));
+let kScript='h';
+function kTable(){
+  const html=[['s',5],['d',5],['y',3]].map(([g,c])=>`<div><div class="ghead"><h3>${KG[g]}</h3><span class="gbtns"><button class="btn" data-prac="${g}" data-type="r2k">看拼音選假名</button><button class="btn pri" data-prac="${g}">小練習</button></span></div><div class="kg c${c}">${KT[g].flat().map(x=>{
+    if(!x)return'<span class="sq empty" aria-hidden="true"></span>';
+    const k=kScript==='k'?toKata(x.h):x.h;
+    return`<button class="sq" lang="ja" data-say="${k}" aria-label="${k} ${x.r}"><span class="kk">${k}</span><small>${x.r}</small></button>`}).join('')}</div></div>`);
+  $('#kTable').innerHTML=html[0]+'<div>'+html[1]+html[2]+'</div>';
+}
+seg('kScript',kScript,v=>{kScript=v;kTable()});
+$('#kTable').addEventListener('click',e=>{const b=e.target.closest('[data-prac]');if(!b)return;const g=b.dataset.prac;
+  const r2k=b.dataset.type==='r2k';
+  startSet(`${kScript==='k'?'片假名':'平假名'}・${KG[g]}${r2k?'・看拼音選假名':''}`,()=>setKana(KANA.filter(x=>x.g===g),8,kScript,r2k?'r2k':'mix'))});
+function kMiss(h,ok){if(!ok)S.miss[h]=(S.miss[h]||0)+1;else if(S.miss[h]){S.miss[h]--;if(!S.miss[h])delete S.miss[h]}save()}
+function setKana(pool,n,script,type='mix'){
+  const left=pool.slice(),out=[];
+  for(let i=0;i<n&&left.length;i++){
+    const w=left.map(x=>1+Math.min(S.miss[x.h]||0,5)*1.5);let r=Math.random()*w.reduce((a,b)=>a+b),ti=0;
+    for(let j=0;j<left.length;j++){r-=w[j];if(r<=0){ti=j;break}}
+    const t=left.splice(ti,1)[0],sc=script==='mix'?(Math.random()<.65?'h':'k'):script,show=x=>sc==='k'?toKata(x.h):x.h,k=show(t);
+    const ds=distinct(pool.length>=8?pool:KANA,t,'r');
+    const note=`<span class="kk" lang="ja" style="font-size:26px">${k}</span>　念 <b>${t.r}</b>　<button class="say sm" data-say="${k}" aria-label="再聽一次">${SPK}</button>`;
+    const review=`<div class="ex"><button class="say" data-say="${k}" aria-label="播放">${SPK}</button><div><span class="kk" lang="ja" style="font-size:28px">${k}</span>　念 ${t.r}</div></div>`;
+    const qt=type==='r2k'?1:i%3;
+    if(qt===1)out.push({head:`<div class="romaji">${t.r}</div><p class="qcap">哪一個念「${t.r}」？</p>`,choices:[k,...ds.map(show)],cls:'kk big2',lang:'ja',auto:900,note,review,after:ok=>{say(k);kMiss(t.h,ok)}});
+    else if(qt===0)out.push({head:`<div class="sq big"><span class="kk" lang="ja">${k}</span></div><p class="qcap">這個假名怎麼念？</p>`,choices:[t.r,...ds.map(d=>d.r)],auto:900,note,review,after:ok=>{say(k);kMiss(t.h,ok)}});
+    else out.push({head:`<button class="sq big play" data-say="${k}" aria-label="再播放一次">${SPK}</button><p class="qcap">聽到的是哪一個？點方格可以重播</p>`,choices:[k,...ds.map(show)],cls:'kk big2',lang:'ja',auto:900,note,review,init:()=>say(k),after:ok=>kMiss(t.h,ok)});
+  }
+  return out;
+}
+function drawWeak(){
+  const w=Object.entries(S.miss).sort((a,b)=>b[1]-a[1]).slice(0,12);
+  const html=w.length?`<div class="ghead" style="margin-top:0"><h3>常答錯的假名</h3><button class="btn pri" data-weak>練習這些</button></div><div class="chips">${w.map(([h])=>{const x=KANA.find(k=>k.h===h);return x?`<button class="chip" lang="ja" data-say="${h}">${h}・${toKata(h)} <span class="muted">${x.r}</span></button>`:''}).join('')}</div>`:'';
+  $('#kWeak').innerHTML=html;
+}
+document.addEventListener('click',e=>{if(!e.target.closest('[data-weak]'))return;
+  startSet('常答錯的假名',()=>setKana(KANA.filter(x=>S.miss[x.h]),8,'mix'))});
+
+/* ---------- kanji ---------- */
+const KJ=`一|イチ・イツ|ひと(つ)|一|一人|ひとり|一個人|數字|N5
+二|ニ|ふた(つ)|二|二人|ふたり|兩個人|數字|N5
+三|サン|みっ(つ)|三|三月|さんがつ|三月|數字|N5
+四|シ|よん・よ|四|四時|よじ|四點|數字|N5
+五|ゴ|いつ(つ)|五|五月|ごがつ|五月|數字|N5
+六|ロク|むっ(つ)|六|六百|ろっぴゃく|六百|數字|N5
+七|シチ|なな|七|七時|しちじ|七點|數字|N5
+八|ハチ|やっ(つ)|八|八月|はちがつ|八月|數字|N5
+九|キュウ・ク|ここの(つ)|九|九時|くじ|九點|數字|N5
+十|ジュウ|とお|十|十分|じゅっぷん|十分鐘|數字|N5
+百|ヒャク|—|百|三百|さんびゃく|三百|數字|N5
+千|セン|ち|千|千円|せんえん|一千日圓|數字|N5
+万|マン・バン|—|萬|一万円|いちまんえん|一萬日圓|數字|N5
+円|エン|まる(い)|日圓；圓|百円|ひゃくえん|一百日圓|數字|N5
+日|ニチ・ジツ|ひ・か|日；太陽|日本|にほん|日本|時間|N5
+月|ゲツ・ガツ|つき|月；月亮|月曜日|げつようび|星期一|時間|N5
+火|カ|ひ|火|火曜日|かようび|星期二|時間|N5
+水|スイ|みず|水|水曜日|すいようび|星期三|時間|N5
+木|モク・ボク|き|樹木|木曜日|もくようび|星期四|時間|N5
+金|キン・コン|かね|金；錢|お金|おかね|錢|時間|N5
+土|ド・ト|つち|土|土曜日|どようび|星期六|時間|N5
+年|ネン|とし|年|今年|ことし|今年|時間|N5
+時|ジ|とき|時間；…點|時間|じかん|時間|時間|N5
+分|ブン・フン|わ(かる)|分；明白|分かる|わかる|懂；明白|時間|N5
+半|ハン|なか(ば)|一半|三時半|さんじはん|三點半|時間|N5
+今|コン・キン|いま|現在|今日|きょう|今天|時間|N5
+毎|マイ|—|每|毎日|まいにち|每天|時間|N5
+週|シュウ|—|週|今週|こんしゅう|這週|時間|N4
+午|ゴ|—|午|正午|しょうご|中午|時間|N5
+人|ジン・ニン|ひと|人|日本人|にほんじん|日本人|人物|N5
+男|ダン・ナン|おとこ|男|男の子|おとこのこ|男孩|人物|N5
+女|ジョ・ニョ|おんな|女|女の人|おんなのひと|女性|人物|N5
+子|シ・ス|こ|孩子|子ども|こども|小孩|人物|N5
+父|フ|ちち|父親|お父さん|おとうさん|爸爸|人物|N5
+母|ボ|はは|母親|お母さん|おかあさん|媽媽|人物|N5
+友|ユウ|とも|朋友|友達|ともだち|朋友|人物|N5
+先|セン|さき|先；前|先生|せんせい|老師|人物|N5
+生|セイ・ショウ|い(きる)・う(まれる)|生|学生|がくせい|學生|人物|N5
+名|メイ・ミョウ|な|名字|名前|なまえ|名字|人物|N5
+何|カ|なに・なん|什麼|何時|なんじ|幾點|生活|N5
+学|ガク|まな(ぶ)|學|大学|だいがく|大學|生活|N5
+校|コウ|—|學校|学校|がっこう|學校|生活|N5
+本|ホン|もと|書；根本|本屋|ほんや|書店|生活|N5
+語|ゴ|かた(る)|語言|日本語|にほんご|日語|生活|N5
+電|デン|—|電|電話|でんわ|電話|生活|N5
+車|シャ|くるま|車|電車|でんしゃ|電車|生活|N5
+駅|エキ|—|車站|駅前|えきまえ|車站前|生活|N4
+店|テン|みせ|店|店員|てんいん|店員|生活|N4
+社|シャ|やしろ|公司；神社|会社|かいしゃ|公司|生活|N4
+国|コク|くに|國家|外国|がいこく|外國|生活|N5
+道|ドウ|みち|道路|北海道|ほっかいどう|北海道|生活|N4
+話|ワ|はな(す)|說話|話す|はなす|說話|動作|N5
+読|ドク|よ(む)|讀|読む|よむ|閱讀|動作|N5
+書|ショ|か(く)|寫|書く|かく|寫|動作|N5
+聞|ブン|き(く)|聽；問|聞く|きく|聽；問|動作|N5
+見|ケン|み(る)|看|見る|みる|看|動作|N5
+言|ゲン・ゴン|い(う)|說|言う|いう|說|動作|N4
+食|ショク|た(べる)|吃|食べる|たべる|吃|動作|N5
+飲|イン|の(む)|喝|飲む|のむ|喝|動作|N4
+行|コウ・ギョウ|い(く)|去；行|行く|いく|去|動作|N5
+来|ライ|く(る)|來|来る|くる|來|動作|N5
+出|シュツ|で(る)・だ(す)|出|出口|でぐち|出口|動作|N5
+入|ニュウ|はい(る)・い(れる)|進入|入口|いりぐち|入口|動作|N5
+休|キュウ|やす(む)|休息|休み|やすみ|休假；休息|動作|N5
+買|バイ|か(う)|買|買う|かう|買|動作|N4
+会|カイ|あ(う)|見面；會|会う|あう|見面|動作|N4
+上|ジョウ|うえ・あ(がる)|上|上手|じょうず|擅長|位置|N5
+下|カ・ゲ|した・さ(がる)|下|下手|へた|不擅長|位置|N5
+中|チュウ|なか|中；裡面|中国|ちゅうごく|中國|位置|N5
+外|ガイ|そと|外|外国人|がいこくじん|外國人|位置|N5
+右|ウ・ユウ|みぎ|右|右手|みぎて|右手|位置|N5
+左|サ|ひだり|左|左手|ひだりて|左手|位置|N5
+前|ゼン|まえ|前|午前|ごぜん|上午|位置|N5
+後|ゴ・コウ|うし(ろ)・あと|後|午後|ごご|下午|位置|N5
+東|トウ|ひがし|東|東京|とうきょう|東京|位置|N5
+西|セイ・サイ|にし|西|西口|にしぐち|西出口|位置|N5
+南|ナン|みなみ|南|南口|みなみぐち|南出口|位置|N5
+北|ホク|きた|北|北口|きたぐち|北出口|位置|N5
+山|サン|やま|山|富士山|ふじさん|富士山|自然|N5
+川|セン|かわ|河川|小川|おがわ|小河|自然|N5
+天|テン|あめ|天|天気|てんき|天氣|自然|N5
+気|キ・ケ|—|氣|気分|きぶん|心情；身體狀況|自然|N5
+雨|ウ|あめ|雨|大雨|おおあめ|大雨|自然|N5
+花|カ|はな|花|花見|はなみ|賞花|自然|N4
+空|クウ|そら|天空|空港|くうこう|機場|自然|N4
+大|ダイ・タイ|おお(きい)|大|大きい|おおきい|大的|形容|N5
+小|ショウ|ちい(さい)・こ|小|小さい|ちいさい|小的|形容|N5
+高|コウ|たか(い)|高；貴|高い|たかい|高的；貴的|形容|N5
+安|アン|やす(い)|便宜；安|安い|やすい|便宜的|形容|N5
+新|シン|あたら(しい)|新|新しい|あたらしい|新的|形容|N5
+古|コ|ふる(い)|舊|古い|ふるい|舊的|形容|N5
+長|チョウ|なが(い)|長|長い|ながい|長的|形容|N5
+白|ハク|しろ|白|白い|しろい|白色的|形容|N5
+間|カン・ケン|あいだ・ま|之間；期間|一週間|いっしゅうかん|一週|時間|N5
+兄|キョウ・ケイ|あに|哥哥|お兄さん|おにいさん|哥哥|人物|N4
+弟|ダイ・テイ|おとうと|弟弟|兄弟|きょうだい|兄弟姊妹|人物|N4
+姉|シ|あね|姊姊|お姉さん|おねえさん|姊姊|人物|N4
+妹|マイ|いもうと|妹妹|姉妹|しまい|姊妹|人物|N4
+親|シン|おや・した(しい)|父母；親近|両親|りょうしん|父母|人物|N4
+族|ゾク|—|家族；族|家族|かぞく|家人|人物|N4
+私|シ|わたし・わたくし|我；私人|私立|しりつ|私立|人物|N4
+主|シュ|ぬし・おも|主要；主人|主人|しゅじん|丈夫；主人|人物|N4
+員|イン|—|人員|会社員|かいしゃいん|上班族|人物|N4
+者|シャ|もの|…的人|医者|いしゃ|醫生|人物|N4
+医|イ|—|醫|医学|いがく|醫學|人物|N4
+自|ジ・シ|みずか(ら)|自己|自分|じぶん|自己|人物|N4
+口|コウ・ク|くち|嘴；口|人口|じんこう|人口|身體|N4
+目|モク|め|眼睛|目的|もくてき|目的|身體|N4
+耳|ジ|みみ|耳朵|耳鼻科|じびか|耳鼻喉科|身體|N4
+手|シュ|て|手|手紙|てがみ|信|身體|N4
+足|ソク|あし・た(りる)|腳；足夠|一足|いっそく|一雙（鞋襪）|身體|N4
+体|タイ|からだ|身體|体育|たいいく|體育|身體|N4
+力|リョク・リキ|ちから|力量|体力|たいりょく|體力|身體|N4
+心|シン|こころ|心|安心|あんしん|放心；安心|身體|N4
+赤|セキ|あか(い)|紅|赤ちゃん|あかちゃん|嬰兒|顏色|N4
+青|セイ|あお(い)|藍；青|青い|あおい|藍色的|顏色|N4
+黒|コク|くろ(い)|黑|黒板|こくばん|黑板|顏色|N4
+色|ショク・シキ|いろ|顏色|景色|けしき|風景|顏色|N4
+春|シュン|はる|春天|春休み|はるやすみ|春假|時間|N4
+夏|カ|なつ|夏天|夏休み|なつやすみ|暑假|時間|N4
+秋|シュウ|あき|秋天|春夏秋冬|しゅんかしゅうとう|春夏秋冬|時間|N4
+冬|トウ|ふゆ|冬天|冬休み|ふゆやすみ|寒假|時間|N4
+朝|チョウ|あさ|早上|朝ご飯|あさごはん|早餐|時間|N4
+昼|チュウ|ひる|中午；白天|昼休み|ひるやすみ|午休|時間|N4
+夜|ヤ|よる・よ|夜晚|今夜|こんや|今晚|時間|N4
+夕|セキ|ゆう|傍晚|夕方|ゆうがた|傍晚|時間|N4
+曜|ヨウ|—|星期|日曜日|にちようび|星期日|時間|N4
+早|ソウ|はや(い)|早|早い|はやい|早的|時間|N4
+去|キョ・コ|さ(る)|離去；過去|去年|きょねん|去年|時間|N4
+明|メイ・ミョウ|あか(るい)|明亮|明日|あした|明天|時間|N4
+正|セイ・ショウ|ただ(しい)|正確；正|正月|しょうがつ|新年|時間|N4
+風|フウ|かぜ|風|台風|たいふう|颱風|自然|N4
+海|カイ|うみ|海|海外|かいがい|國外|自然|N4
+牛|ギュウ|うし|牛|牛肉|ぎゅうにく|牛肉|自然|N4
+犬|ケン|いぬ|狗|子犬|こいぬ|小狗|自然|N4
+鳥|チョウ|とり|鳥|焼き鳥|やきとり|烤雞肉串|自然|N4
+魚|ギョ|さかな|魚|金魚|きんぎょ|金魚|自然|N4
+世|セイ・セ|よ|世界；世代|世界|せかい|世界|抽象|N4
+界|カイ|—|界|業界|ぎょうかい|業界|抽象|N4
+地|チ・ジ|—|地；土地|地下鉄|ちかてつ|地鐵|地點|N4
+京|キョウ・ケイ|—|京城|京都|きょうと|京都|地點|N4
+町|チョウ|まち|城鎮|下町|したまち|老街區|地點|N4
+屋|オク|や|房屋；店|部屋|へや|房間|地點|N4
+室|シツ|—|房間|教室|きょうしつ|教室|地點|N4
+堂|ドウ|—|殿堂；廳|食堂|しょくどう|餐廳；食堂|地點|N4
+館|カン|—|館|図書館|としょかん|圖書館|地點|N4
+院|イン|—|院|病院|びょういん|醫院|地點|N4
+銀|ギン|—|銀|銀行|ぎんこう|銀行|地點|N4
+場|ジョウ|ば|場所|会場|かいじょう|會場|地點|N4
+所|ショ|ところ|地方|近所|きんじょ|附近；鄰近|地點|N4
+田|デン|た|田|水田|すいでん|水田|地點|N4
+工|コウ・ク|—|工|工場|こうじょう|工廠|地點|N4
+台|ダイ・タイ|—|台；座|台湾|たいわん|台灣|地點|N4
+公|コウ|おおやけ|公共|公園|こうえん|公園|地點|N4
+家|カ・ケ|いえ・や|家|家具|かぐ|家具|生活|N4
+野|ヤ|の|原野|野菜|やさい|蔬菜|生活|N4
+洋|ヨウ|—|西洋；海洋|洋服|ようふく|西服；衣服|生活|N4
+服|フク|—|衣服|制服|せいふく|制服|生活|N4
+旅|リョ|たび|旅行|旅行|りょこう|旅行|生活|N4
+勉|ベン|—|勤勉|勉強|べんきょう|讀書；學習|學習工作|N4
+教|キョウ|おし(える)|教|教える|おしえる|教|學習工作|N4
+習|シュウ|なら(う)|學習|習う|ならう|學習|學習工作|N4
+文|ブン・モン|ふみ|文；文章|作文|さくぶん|作文|學習工作|N4
+字|ジ|あざ|字|文字|もじ|文字|學習工作|N4
+漢|カン|—|漢|漢字|かんじ|漢字|學習工作|N4
+英|エイ|—|英|英語|えいご|英語|學習工作|N4
+試|シ|ため(す)|試|試合|しあい|比賽|學習工作|N4
+験|ケン|—|試驗|試験|しけん|考試|學習工作|N4
+研|ケン|と(ぐ)|研究；磨|研修|けんしゅう|研修；進修|學習工作|N4
+究|キュウ|きわ(める)|究|研究室|けんきゅうしつ|研究室|學習工作|N4
+問|モン|と(う)|問|問題|もんだい|問題|學習工作|N4
+題|ダイ|—|題目|宿題|しゅくだい|作業|學習工作|N4
+答|トウ|こた(える)|回答|答え|こたえ|答案|學習工作|N4
+質|シツ|—|質；性質|質問|しつもん|提問|學習工作|N4
+仕|シ|つか(える)|做事|仕事|しごと|工作|學習工作|N4
+業|ギョウ|わざ|業；行業|授業|じゅぎょう|上課|學習工作|N4
+事|ジ|こと|事情|食事|しょくじ|用餐|生活|N4
+用|ヨウ|もち(いる)|用|用事|ようじ|要辦的事|生活|N4
+計|ケイ|はか(る)|計算|時計|とけい|時鐘；手錶|生活|N4
+画|ガ・カク|—|畫；計畫|計画|けいかく|計畫|生活|N4
+映|エイ|うつ(る)|映照|映画|えいが|電影|生活|N4
+図|ズ・ト|はか(る)|圖|地図|ちず|地圖|生活|N4
+紙|シ|かみ|紙|用紙|ようし|表格紙|生活|N4
+写|シャ|うつ(す)|抄寫；拍照|写真|しゃしん|照片|生活|N4
+音|オン|おと|聲音|音楽|おんがく|音樂|生活|N4
+歌|カ|うた|歌|歌手|かしゅ|歌手|生活|N4
+物|ブツ・モツ|もの|東西|買い物|かいもの|購物|生活|N4
+品|ヒン|しな|物品|食品|しょくひん|食品|生活|N4
+料|リョウ|—|材料；費用|料理|りょうり|料理；菜餚|生活|N4
+肉|ニク|—|肉|豚肉|ぶたにく|豬肉|生活|N4
+飯|ハン|めし|飯|ご飯|ごはん|飯；一餐|生活|N4
+茶|チャ・サ|—|茶|お茶|おちゃ|茶|生活|N4
+注|チュウ|そそ(ぐ)|注入；注意|注文|ちゅうもん|點餐；訂購|生活|N4
+無|ム・ブ|な(い)|無|無料|むりょう|免費|生活|N4
+転|テン|ころ(ぶ)|轉；跌倒|自転車|じてんしゃ|腳踏車|生活|N4
+代|ダイ・タイ|か(わる)|代替；費用|電気代|でんきだい|電費|生活|N4
+立|リツ|た(つ)|站；立|立つ|たつ|站立|動作|N4
+開|カイ|あ(ける)・ひら(く)|開|開ける|あける|打開|動作|N4
+持|ジ|も(つ)|拿|持つ|もつ|拿；持有|動作|N4
+思|シ|おも(う)|想|思う|おもう|認為；想|動作|N4
+考|コウ|かんが(える)|思考|考える|かんがえる|思考|動作|N4
+知|チ|し(る)|知道|知る|しる|知道|動作|N4
+使|シ|つか(う)|使用|使う|つかう|使用|動作|N4
+作|サク・サ|つく(る)|做；製作|作る|つくる|製作|動作|N4
+売|バイ|う(る)|賣|売る|うる|賣|動作|N4
+集|シュウ|あつ(める)|收集|集める|あつめる|收集|動作|N4
+送|ソウ|おく(る)|送|送る|おくる|寄送；送|動作|N4
+切|セツ|き(る)|切|切る|きる|切；剪|動作|N4
+始|シ|はじ(める)|開始|始める|はじめる|開始|動作|N4
+終|シュウ|お(わる)|結束|終わる|おわる|結束|動作|N4
+止|シ|と(まる)|停止|止まる|とまる|停下|動作|N4
+起|キ|お(きる)|起來|起きる|おきる|起床|動作|N4
+着|チャク|き(る)・つ(く)|穿；到達|着る|きる|穿（上衣）|動作|N4
+待|タイ|ま(つ)|等|待つ|まつ|等待|動作|N4
+帰|キ|かえ(る)|回去|帰る|かえる|回家；回去|動作|N4
+歩|ホ|ある(く)|走路|歩く|あるく|走路|動作|N4
+走|ソウ|はし(る)|跑|走る|はしる|跑|動作|N4
+借|シャク|か(りる)|借入|借りる|かりる|借（進來）|動作|N4
+貸|タイ|か(す)|借出|貸す|かす|借（出去）|動作|N4
+住|ジュウ|す(む)|住|住む|すむ|居住|動作|N4
+運|ウン|はこ(ぶ)|運送；運氣|運動|うんどう|運動|動作|N4
+動|ドウ|うご(く)|動|動く|うごく|移動；運作|動作|N4
+通|ツウ|とお(る)・かよ(う)|通過；往來|通う|かよう|通勤；通學|動作|N4
+発|ハツ|—|出發；發|出発|しゅっぱつ|出發|動作|N4
+死|シ|し(ぬ)|死|死ぬ|しぬ|死|動作|N4
+多|タ|おお(い)|多|多い|おおい|多的|形容|N4
+少|ショウ|すく(ない)・すこ(し)|少|少し|すこし|一點點|形容|N4
+広|コウ|ひろ(い)|寬廣|広い|ひろい|寬敞的|形容|N4
+近|キン|ちか(い)|近|近い|ちかい|近的|形容|N4
+重|ジュウ|おも(い)|重|重い|おもい|重的|形容|N4
+悪|アク|わる(い)|壞|悪い|わるい|不好的；壞的|形容|N4
+強|キョウ|つよ(い)|強|強い|つよい|強的|形容|N4
+楽|ガク・ラク|たの(しい)|快樂；音樂|楽しい|たのしい|愉快的|形容|N4
+同|ドウ|おな(じ)|相同|同じ|おなじ|一樣的|形容|N4
+急|キュウ|いそ(ぐ)|急|急行|きゅうこう|快車|形容|N4
+有|ユウ・ウ|あ(る)|有|有名|ゆうめい|有名的|形容|N4
+不|フ・ブ|—|不|不便|ふべん|不方便|形容|N4
+便|ベン・ビン|たよ(り)|方便；郵件|便利|べんり|方便的|形容|N4
+真|シン|ま|真|真ん中|まんなか|正中間|位置|N4
+元|ゲン・ガン|もと|元；原本|元気|げんき|有精神；健康|抽象|N4
+特|トク|—|特別|特に|とくに|特別是|抽象|N4
+別|ベツ|わか(れる)|別的；分別|特別|とくべつ|特別的|抽象|N4
+理|リ|—|道理|理由|りゆう|理由|抽象|N4
+味|ミ|あじ|味道|意味|いみ|意思|抽象|N4
+意|イ|—|意思|注意|ちゅうい|注意|抽象|N4
+度|ド|たび|次；程度|今度|こんど|這次；下次|抽象|N4
+方|ホウ|かた|方向；方法|方法|ほうほう|方法|抽象|N4
+以|イ|—|以|以上|いじょう|以上|抽象|N4
+政|セイ・ショウ|まつりごと|政治|政治|せいじ|政治|社會|N3
+議|ギ|—|議論；會議|会議|かいぎ|會議|社會|N3
+民|ミン|たみ|人民|国民|こくみん|國民|社會|N3
+連|レン|つ(れる)|連接；帶|連絡|れんらく|聯絡|動作|N3
+対|タイ・ツイ|—|對；相對|反対|はんたい|反對|抽象|N3
+部|ブ|—|部分；部門|全部|ぜんぶ|全部|抽象|N3
+合|ゴウ・ガッ|あ(う)|合；適合|合う|あう|合適；符合|動作|N3
+市|シ|いち|市；市場|市場|いちば|市場|社會|N3
+内|ナイ|うち|內|案内|あんない|導覽；帶路|位置|N3
+相|ソウ・ショウ|あい|互相；外表|相談|そうだん|商量|抽象|N3
+定|テイ・ジョウ|さだ(める)|決定；固定|予定|よてい|預定；行程|抽象|N3
+回|カイ|まわ(る)|回；轉|一回|いっかい|一次|抽象|N3
+選|セン|えら(ぶ)|選擇|選ぶ|えらぶ|選擇|動作|N3
+米|ベイ・マイ|こめ|米；美國|米|こめ|米|生活|N3
+実|ジツ|み・みの(る)|果實；真實|実は|じつは|其實|抽象|N3
+関|カン|せき|關係；關卡|関係|かんけい|關係|抽象|N3
+決|ケツ|き(める)|決定|決める|きめる|決定|動作|N3
+全|ゼン|まった(く)|全部|安全|あんぜん|安全|抽象|N3
+表|ヒョウ|おもて・あらわ(す)|表面；表示|発表|はっぴょう|發表|抽象|N3
+戦|セン|たたか(う)|戰爭|戦争|せんそう|戰爭|社會|N3
+経|ケイ|へ(る)|經過；經營|経験|けいけん|經驗|抽象|N3
+最|サイ|もっと(も)|最|最近|さいきん|最近|時間|N3
+現|ゲン|あらわ(れる)|出現；現在|現在|げんざい|現在|時間|N3
+調|チョウ|しら(べる)|調查；調子|調べる|しらべる|調查|動作|N3
+化|カ・ケ|ば(ける)|變化|文化|ぶんか|文化|抽象|N3
+当|トウ|あ(たる)|適當；中|本当|ほんとう|真的|抽象|N3
+約|ヤク|—|約定；大約|約束|やくそく|約定|抽象|N3
+首|シュ|くび|脖子；首|首|くび|脖子|身體|N3
+法|ホウ|—|法；方法|法律|ほうりつ|法律|社會|N3
+性|セイ・ショウ|—|性質；性別|女性|じょせい|女性|抽象|N3
+要|ヨウ|い(る)|需要；重要|必要|ひつよう|必要|抽象|N3
+制|セイ|—|制度|制度|せいど|制度|社會|N3
+治|ジ・チ|なお(る)・おさ(める)|治理；治療|治る|なおる|痊癒|動作|N3
+務|ム|つと(める)|事務；任務|事務所|じむしょ|辦公室|社會|N3
+成|セイ|な(る)|完成；成為|成功|せいこう|成功|抽象|N3
+期|キ|—|期間|期待|きたい|期待|時間|N3
+取|シュ|と(る)|取|取る|とる|拿；取|動作|N3
+都|ト・ツ|みやこ|都市；首都|都合|つごう|情況；方便與否|社會|N3
+和|ワ|やわ(らぐ)|和平；日本|和食|わしょく|日本料理|生活|N3
+機|キ|はた|機器；時機|飛行機|ひこうき|飛機|生活|N3
+平|ヘイ・ビョウ|たい(ら)・ひら|平|平和|へいわ|和平|抽象|N3
+加|カ|くわ(える)|加|参加|さんか|參加|動作|N3
+受|ジュ|う(ける)|接受|受ける|うける|接受；應考|動作|N3
+続|ゾク|つづ(く)|繼續|続ける|つづける|繼續|動作|N3
+進|シン|すす(む)|前進|進む|すすむ|前進|動作|N3
+数|スウ|かず・かぞ(える)|數|数学|すうがく|數學|學習工作|N3
+記|キ|しる(す)|記錄|日記|にっき|日記|學習工作|N3
+初|ショ|はじ(め)・はつ|初；第一次|最初|さいしょ|最初|時間|N3
+指|シ|ゆび・さ(す)|手指；指|指|ゆび|手指|身體|N3
+権|ケン|—|權利|権利|けんり|權利|社會|N3
+支|シ|ささ(える)|支持；支付|支度|したく|準備|動作|N3
+産|サン|う(む)|生產|お土産|おみやげ|伴手禮|生活|N3
+点|テン|—|點；分數|点数|てんすう|分數|學習工作|N3
+報|ホウ|むく(いる)|報告；報導|天気予報|てんきよほう|天氣預報|社會|N3
+済|サイ|す(む)|完畢；經濟|経済|けいざい|經濟|社會|N3
+活|カツ|—|活動；生活|生活|せいかつ|生活|生活|N3
+原|ゲン|はら|原本；原野|原因|げんいん|原因|抽象|N3
+共|キョウ|とも|共同|共通|きょうつう|共通|抽象|N3
+得|トク|え(る)|得到|得意|とくい|擅長；拿手|抽象|N3
+解|カイ|と(く)|解答；解開|理解|りかい|理解|學習工作|N3
+交|コウ|まじ(わる)|交流；交叉|交通|こうつう|交通|社會|N3
+資|シ|—|資料；資本|資料|しりょう|資料|學習工作|N3
+予|ヨ|—|預先|予約|よやく|預約|生活|N3
+向|コウ|む(く)|朝向|向こう|むこう|對面；那邊|位置|N3
+際|サイ|きわ|之際；交際|国際|こくさい|國際|社會|N3
+勝|ショウ|か(つ)|勝利|勝つ|かつ|贏|動作|N3
+面|メン|おもて・つら|面；表面|面白い|おもしろい|有趣的|形容|N3
+告|コク|つ(げる)|告知|報告|ほうこく|報告|學習工作|N3
+反|ハン|そ(る)|相反|反省|はんせい|反省|抽象|N3
+判|ハン・バン|—|判斷|判断|はんだん|判斷|抽象|N3
+認|ニン|みと(める)|承認|認める|みとめる|承認|動作|N3
+参|サン|まい(る)|參加；參拜|参考|さんこう|參考|學習工作|N3
+利|リ|き(く)|利益；有效|利用|りよう|利用|抽象|N3
+組|ソ|く(む)|組；組合|番組|ばんぐみ|節目|生活|N3
+信|シン|—|相信；信號|信号|しんごう|紅綠燈|生活|N3
+在|ザイ|あ(る)|存在|存在|そんざい|存在|抽象|N3
+件|ケン|—|件；事情|事件|じけん|事件|社會|N3
+側|ソク|がわ|一側|右側|みぎがわ|右側|位置|N3
+任|ニン|まか(せる)|任務；交給|任せる|まかせる|交給；託付|動作|N3
+引|イン|ひ(く)|拉；引|引っ越し|ひっこし|搬家|動作|N3
+求|キュウ|もと(める)|要求|求める|もとめる|尋求；要求|動作|N3
+次|ジ・シ|つぎ|下一個|次|つぎ|下一個|抽象|N3
+昨|サク|—|昨|昨日|きのう|昨天|時間|N3
+論|ロン|—|論|論文|ろんぶん|論文|學習工作|N3
+官|カン|—|官|警官|けいかん|警察|社會|N3
+増|ゾウ|ふ(える)|增加|増える|ふえる|增加|動作|N3
+係|ケイ|かか(る)|關係；負責|係員|かかりいん|負責人員|社會|N3
+感|カン|—|感覺|感じる|かんじる|感覺|抽象|N3
+情|ジョウ|なさ(け)|感情；情況|情報|じょうほう|資訊|抽象|N3
+投|トウ|な(げる)|投；丟|投げる|なげる|丟；投|動作|N3
+示|ジ・シ|しめ(す)|表示|指示|しじ|指示|動作|N3
+変|ヘン|か(わる)|變；奇怪|大変|たいへん|辛苦；嚴重|形容|N3
+打|ダ|う(つ)|打|打つ|うつ|打；敲|動作|N3
+直|チョク・ジキ|なお(す)・ただ(ちに)|直；修理|直す|なおす|修改；修理|動作|N3
+両|リョウ|—|兩；雙|両方|りょうほう|雙方|抽象|N3
+式|シキ|—|儀式；方式|結婚式|けっこんしき|婚禮|社會|N3
+確|カク|たし(か)|確實|確かめる|たしかめる|確認|動作|N3
+果|カ|は(たす)|結果；果實|結果|けっか|結果|抽象|N3
+容|ヨウ|—|容貌；內容|内容|ないよう|內容|抽象|N3
+必|ヒツ|かなら(ず)|必定|必ず|かならず|一定|抽象|N3
+演|エン|—|演出|演奏|えんそう|演奏|生活|N3
+歳|サイ|とし|歲|二十歳|はたち|二十歲|時間|N3
+争|ソウ|あらそ(う)|爭|競争|きょうそう|競爭|社會|N3
+談|ダン|—|談話|冗談|じょうだん|玩笑|抽象|N3
+能|ノウ|—|能力|能力|のうりょく|能力|抽象|N3
+位|イ|くらい|位置；地位|位置|いち|位置|位置|N3
+置|チ|お(く)|放置|置く|おく|放置|動作|N3
+流|リュウ|なが(れる)|流|流行|りゅうこう|流行|抽象|N3
+格|カク|—|資格；格式|合格|ごうかく|合格；考上|學習工作|N3
+疑|ギ|うたが(う)|懷疑|疑問|ぎもん|疑問|抽象|N3
+過|カ|す(ぎる)|經過；過度|過去|かこ|過去|時間|N3
+局|キョク|—|局|郵便局|ゆうびんきょく|郵局|地點|N3
+放|ホウ|はな(す)|放開|放送|ほうそう|播放；廣播|社會|N3
+常|ジョウ|つね|平常|非常口|ひじょうぐち|緊急出口|抽象|N3
+状|ジョウ|—|狀態|状態|じょうたい|狀態|抽象|N3
+球|キュウ|たま|球|野球|やきゅう|棒球|生活|N3
+職|ショク|—|職業|職業|しょくぎょう|職業|學習工作|N3
+与|ヨ|あた(える)|給予|与える|あたえる|給予|動作|N3
+供|キョウ・ク|そな(える)・とも|提供；隨從|提供|ていきょう|提供|動作|N3
+役|ヤク・エキ|—|角色；職務|役に立つ|やくにたつ|有用|抽象|N3
+構|コウ|かま(う)|構造；介意|結構|けっこう|相當；不用了|抽象|N3
+割|カツ|わ(る)・わり|分割；比例|割引|わりびき|折扣|生活|N3
+費|ヒ|つい(やす)|費用|交通費|こうつうひ|交通費|生活|N3
+付|フ|つ(ける)|附上|付ける|つける|附上；打開（電器）|動作|N3
+由|ユ・ユウ|よし|由來；自由|自由|じゆう|自由|抽象|N3
+説|セツ|と(く)|說明|説明|せつめい|說明|學習工作|N3
+難|ナン|むずか(しい)|難|難しい|むずかしい|困難的|形容|N3
+優|ユウ|やさ(しい)・すぐ(れる)|優秀；溫柔|優しい|やさしい|溫柔的|形容|N3
+夫|フ・フウ|おっと|丈夫|夫婦|ふうふ|夫妻|人物|N3
+収|シュウ|おさ(める)|收|収入|しゅうにゅう|收入|社會|N3
+断|ダン|ことわ(る)|拒絕；斷|断る|ことわる|拒絕|動作|N3
+石|セキ|いし|石頭|石|いし|石頭|自然|N3
+違|イ|ちが(う)|不同；錯|違う|ちがう|不同；不對|動作|N3
+消|ショウ|け(す)・き(える)|消失；關掉|消す|けす|關掉；擦掉|動作|N3
+神|シン・ジン|かみ|神|神社|じんじゃ|神社|社會|N3
+番|バン|—|號；輪班|番号|ばんごう|號碼|生活|N3
+規|キ|—|規則|規則|きそく|規則|社會|N3
+術|ジュツ|—|技術|美術館|びじゅつかん|美術館|地點|N3
+備|ビ|そな(える)|準備|準備|じゅんび|準備|動作|N3
+宅|タク|—|住宅|お宅|おたく|府上|生活|N3
+害|ガイ|—|損害|被害|ひがい|受害|社會|N3
+配|ハイ|くば(る)|分配|心配|しんぱい|擔心|抽象|N3
+警|ケイ|—|警戒|警察|けいさつ|警察|社會|N3
+育|イク|そだ(てる)|培育|育てる|そだてる|養育|動作|N3
+席|セキ|—|座位|座席|ざせき|座位|生活|N3
+訪|ホウ|たず(ねる)・おとず(れる)|拜訪|訪ねる|たずねる|拜訪|動作|N3
+乗|ジョウ|の(る)|搭乘|乗る|のる|搭乘|動作|N3
+残|ザン|のこ(る)|剩下|残念|ざんねん|可惜|形容|N3
+想|ソウ|—|想|予想|よそう|預想|抽象|N3
+声|セイ|こえ|聲音|大声|おおごえ|大聲|身體|N3
+念|ネン|—|念頭|記念|きねん|紀念|抽象|N3
+助|ジョ|たす(ける)|幫助|助ける|たすける|幫助；救|動作|N3
+労|ロウ|—|勞動|苦労|くろう|辛苦|抽象|N3
+例|レイ|たと(える)|例子|例えば|たとえば|例如|抽象|N3
+然|ゼン・ネン|—|然；樣子|自然|しぜん|自然|自然|N3
+限|ゲン|かぎ(る)|限制|限る|かぎる|限於|抽象|N3
+追|ツイ|お(う)|追|追う|おう|追趕|動作|N3
+商|ショウ|あきな(う)|商業|商品|しょうひん|商品|社會|N3
+葉|ヨウ|は|葉子|言葉|ことば|話語；詞|學習工作|N3
+伝|デン|つた(える)|傳達|手伝う|てつだう|幫忙|動作|N3
+働|ドウ|はたら(く)|工作|働く|はたらく|工作|動作|N3
+形|ケイ・ギョウ|かたち|形狀|人形|にんぎょう|娃娃；人偶|生活|N3
+景|ケイ|—|景色|景気|けいき|景氣|社會|N3
+落|ラク|お(ちる)|掉落|落とす|おとす|弄掉；遺失|動作|N3
+好|コウ|す(き)・この(む)|喜歡|好き|すき|喜歡|形容|N3
+退|タイ|しりぞ(く)|退|退院|たいいん|出院|動作|N3
+頭|トウ・ズ|あたま|頭|頭|あたま|頭|身體|N3
+負|フ|ま(ける)|輸；負擔|負ける|まける|輸|動作|N3
+渡|ト|わた(る)|渡過|渡る|わたる|過（馬路、河）|動作|N3
+失|シツ|うしな(う)|失去|失礼|しつれい|失禮|抽象|N3
+差|サ|さ(す)|差別；撐（傘）|差|さ|差距|抽象|N3
+末|マツ|すえ|末尾|週末|しゅうまつ|週末|時間|N3
+守|シュ|まも(る)|守護；遵守|守る|まもる|守護；遵守|動作|N3
+若|ジャク|わか(い)|年輕|若い|わかい|年輕的|形容|N3
+種|シュ|たね|種類；種子|種類|しゅるい|種類|抽象|N3
+美|ビ|うつく(しい)|美|美しい|うつくしい|美麗的|形容|N3
+命|メイ・ミョウ|いのち|生命；命令|一生懸命|いっしょうけんめい|拼命；努力|抽象|N3
+福|フク|—|福|幸福|こうふく|幸福|抽象|N3
+望|ボウ|のぞ(む)|希望；眺望|希望|きぼう|希望|抽象|N3
+非|ヒ|—|非|非常に|ひじょうに|非常|抽象|N3
+観|カン|—|觀看|観光|かんこう|觀光|生活|N3
+察|サツ|—|觀察|観察|かんさつ|觀察|學習工作|N3
+段|ダン|—|階梯；階段|階段|かいだん|樓梯|生活|N3
+横|オウ|よこ|橫；旁邊|横|よこ|旁邊；橫|位置|N3
+深|シン|ふか(い)|深|深い|ふかい|深的|形容|N3
+申|シン|もう(す)|說（謙讓）；申請|申し込む|もうしこむ|申請；報名|動作|N3
+様|ヨウ|さま|樣子；先生小姐|様子|ようす|樣子|抽象|N3
+財|ザイ・サイ|—|財產|財布|さいふ|錢包|生活|N3
+港|コウ|みなと|港口|漁港|ぎょこう|漁港|地點|N3
+識|シキ|—|知識|知識|ちしき|知識|學習工作|N3
+呼|コ|よ(ぶ)|呼叫|呼ぶ|よぶ|叫；呼喚|動作|N3
+達|タツ|—|到達；們|配達|はいたつ|配送|人物|N3
+良|リョウ|よ(い)|好|良い|よい|好的|形容|N3
+候|コウ|そうろう|氣候；候補|天候|てんこう|天候|自然|N3
+程|テイ|ほど|程度|程度|ていど|程度|抽象|N3
+満|マン|み(ちる)|滿|満員|まんいん|客滿|形容|N3
+敗|ハイ|やぶ(れる)|失敗|失敗|しっぱい|失敗|抽象|N3
+値|チ|ね・あたい|價格；價值|値段|ねだん|價格|生活|N3
+突|トツ|つ(く)|突然；刺|突然|とつぜん|突然|抽象|N3
+光|コウ|ひかり・ひか(る)|光|光る|ひかる|發光|自然|N3
+路|ロ|じ|道路|道路|どうろ|道路|地點|N3
+科|カ|—|科目|科学|かがく|科學|學習工作|N3
+積|セキ|つ(む)|堆積|積もる|つもる|積（雪）|動作|N3
+他|タ|ほか|其他|他人|たにん|別人|人物|N3
+処|ショ|—|處理|処理|しょり|處理|動作|N3
+太|タイ・タ|ふと(い)|粗；胖|太る|ふとる|變胖|動作|N3
+客|キャク|—|客人|お客さん|おきゃくさん|客人|人物|N3
+否|ヒ|いな|否|否定|ひてい|否定|抽象|N3
+師|シ|—|老師；師|教師|きょうし|教師|人物|N3
+登|トウ・ト|のぼ(る)|登|登る|のぼる|爬；登上|動作|N3
+易|エキ・イ|やさ(しい)|容易；交易|易しい|やさしい|簡單的|形容|N3
+速|ソク|はや(い)|快|速い|はやい|（速度）快的|形容|N3
+存|ソン・ゾン|—|存在；知道|ご存じ|ごぞんじ|您知道|抽象|N3
+飛|ヒ|と(ぶ)|飛|飛ぶ|とぶ|飛|動作|N3
+殺|サツ|ころ(す)|殺|殺人|さつじん|殺人|社會|N3
+号|ゴウ|—|號|記号|きごう|符號|抽象|N3
+単|タン|—|單|簡単|かんたん|簡單|形容|N3
+座|ザ|すわ(る)|坐；座|座る|すわる|坐|動作|N3
+破|ハ|やぶ(る)|破|破る|やぶる|弄破；違反|動作|N3
+除|ジョ|のぞ(く)|除去|掃除|そうじ|打掃|生活|N3
+完|カン|—|完成|完全|かんぜん|完全|抽象|N3
+降|コウ|お(りる)・ふ(る)|下降；下（雨）|降りる|おりる|下（車）|動作|N3
+責|セキ|せ(める)|責任|責任|せきにん|責任|抽象|N3
+捕|ホ|つか(まえる)|捕捉|捕まえる|つかまえる|抓住|動作|N3
+危|キ|あぶ(ない)|危險|危ない|あぶない|危險的|形容|N3
+給|キュウ|—|供給；薪水|給料|きゅうりょう|薪水|學習工作|N3
+苦|ク|くる(しい)・にが(い)|苦|苦手|にがて|不擅長；怕|形容|N3
+迎|ゲイ|むか(える)|迎接|迎える|むかえる|迎接|動作|N3
+園|エン|その|園|動物園|どうぶつえん|動物園|地點|N3
+具|グ|—|用具|道具|どうぐ|工具|生活|N3
+辞|ジ|や(める)|辭；辭典|辞書|じしょ|字典|學習工作|N3
+因|イン|よ(る)|原因|要因|よういん|主因|抽象|N3
+馬|バ|うま|馬|馬|うま|馬|自然|N3
+愛|アイ|—|愛|愛情|あいじょう|愛情|抽象|N3
+富|フ|と(む)|富有|豊富|ほうふ|豐富|地點|N3
+彼|ヒ|かれ・かの|他|彼女|かのじょ|她；女朋友|人物|N3
+未|ミ|—|未|未来|みらい|未來|時間|N3
+舞|ブ|ま(う)|舞|お見舞い|おみまい|探病|社會|N3
+亡|ボウ|な(くなる)|死亡|亡くなる|なくなる|去世|動作|N3
+冷|レイ|つめ(たい)・ひ(える)|冷|冷たい|つめたい|冰冷的|形容|N3
+適|テキ|—|適合|適当|てきとう|適當；隨便|形容|N3
+婦|フ|—|婦女|主婦|しゅふ|家庭主婦|人物|N3
+寄|キ|よ(る)|靠近；順路|寄る|よる|順路去|動作|N3
+込|—|こ(む)|擁擠；放入|込む|こむ|擁擠|動作|N3
+顔|ガン|かお|臉|笑顔|えがお|笑容|身體|N3
+類|ルイ|—|種類|書類|しょるい|文件|學習工作|N3
+余|ヨ|あま(る)|剩餘|余る|あまる|剩下|動作|N3
+王|オウ|—|王|王様|おうさま|國王|人物|N3
+返|ヘン|かえ(す)|歸還|返事|へんじ|回覆|動作|N3
+妻|サイ|つま|妻子|夫妻|ふさい|夫妻|人物|N3
+背|ハイ|せ・せい|背；身高|背中|せなか|背部|身體|N3
+熱|ネツ|あつ(い)|熱；發燒|熱|ねつ|發燒；熱|身體|N3
+宿|シュク|やど|住宿|宿泊|しゅくはく|住宿|生活|N3
+薬|ヤク|くすり|藥|薬局|やっきょく|藥局|生活|N3
+険|ケン|けわ(しい)|險|保険|ほけん|保險|社會|N3
+頼|ライ|たの(む)|拜託；依賴|頼む|たのむ|拜託|動作|N3
+覚|カク|おぼ(える)|記住；覺醒|覚える|おぼえる|記住|動作|N3
+船|セン|ふね|船|船|ふね|船|生活|N3
+途|ト|—|途中|途中|とちゅう|途中|時間|N3
+許|キョ|ゆる(す)|允許|許す|ゆるす|原諒；允許|動作|N3
+抜|バツ|ぬ(く)|拔|抜ける|ぬける|脫落；穿過|動作|N3
+留|リュウ・ル|と(める)|留|留学|りゅうがく|留學|學習工作|N3
+罪|ザイ|つみ|罪|犯罪|はんざい|犯罪|社會|N3
+努|ド|つと(める)|努力|努力|どりょく|努力|抽象|N3
+精|セイ|—|精神；精細|精神|せいしん|精神|抽象|N3
+散|サン|ち(る)|散|散歩|さんぽ|散步|生活|N3
+静|セイ|しず(か)|安靜|静か|しずか|安靜的|形容|N3
+婚|コン|—|婚姻|結婚|けっこん|結婚|社會|N3
+喜|キ|よろこ(ぶ)|喜悅|喜ぶ|よろこぶ|高興|動作|N3
+浮|フ|う(く)|浮|浮かぶ|うかぶ|浮現；漂浮|動作|N3
+絶|ゼツ|た(える)|斷絕|絶対|ぜったい|絕對|抽象|N3
+幸|コウ|しあわ(せ)・さいわ(い)|幸福|幸せ|しあわせ|幸福|形容|N3
+押|オウ|お(す)|按；推|押す|おす|按；推|動作|N3
+倒|トウ|たお(れる)|倒下|倒れる|たおれる|倒下|動作|N3
+等|トウ|ひと(しい)|等|平等|びょうどう|平等|抽象|N3
+老|ロウ|お(いる)|老|老人|ろうじん|老人|人物|N3
+曲|キョク|ま(がる)|彎曲；樂曲|曲がる|まがる|轉彎|動作|N3
+払|フツ|はら(う)|支付|払う|はらう|付錢|動作|N3
+庭|テイ|にわ|庭院|家庭|かてい|家庭|生活|N3
+徒|ト|—|徒弟；徒步|生徒|せいと|學生（中小學）|人物|N3
+勤|キン|つと(める)|工作；勤|勤める|つとめる|任職|動作|N3
+遅|チ|おそ(い)・おく(れる)|慢；遲|遅れる|おくれる|遲到|動作|N3
+居|キョ|い(る)|居住|居間|いま|客廳|生活|N3
+雑|ザツ|—|雜|雑誌|ざっし|雜誌|生活|N3
+招|ショウ|まね(く)|招待|招待|しょうたい|邀請|動作|N3
+困|コン|こま(る)|困擾|困る|こまる|困擾|動作|N3
+欠|ケツ|か(ける)|缺|欠席|けっせき|缺席|學習工作|N3
+更|コウ|さら・ふ(ける)|更加；更換|変更|へんこう|變更|抽象|N3
+刻|コク|きざ(む)|刻；時刻|遅刻|ちこく|遲到|時間|N3
+賛|サン|—|贊成|賛成|さんせい|贊成|抽象|N3
+抱|ホウ|だ(く)・かか(える)|抱|抱く|だく|抱|動作|N3
+犯|ハン|おか(す)|犯|犯人|はんにん|犯人|社會|N3
+恐|キョウ|おそ(れる)|恐懼|恐ろしい|おそろしい|可怕的|形容|N3
+息|ソク|いき|呼吸；氣息|息子|むすこ|兒子|人物|N3
+遠|エン|とお(い)|遠|遠い|とおい|遠的|形容|N3
+戻|レイ|もど(る)|返回|戻る|もどる|回來；返回|動作|N3
+願|ガン|ねが(う)|願望；拜託|お願い|おねがい|拜託|動作|N3
+絵|カイ・エ|—|畫|絵本|えほん|繪本|生活|N3
+越|エツ|こ(す)|越過|引っ越す|ひっこす|搬家|動作|N3
+欲|ヨク|ほ(しい)|想要|欲しい|ほしい|想要|形容|N3
+痛|ツウ|いた(い)|痛|痛い|いたい|痛的|形容|N3
+笑|ショウ|わら(う)・え(む)|笑|笑う|わらう|笑|動作|N3
+互|ゴ|たが(い)|互相|お互い|おたがい|彼此|抽象|N3
+束|ソク|たば|束；捆|花束|はなたば|花束|生活|N3
+似|ジ|に(る)|相似|似ている|にている|相像|動作|N3
+列|レツ|—|排列|行列|ぎょうれつ|排隊的人龍|生活|N3
+探|タン|さが(す)|尋找|探す|さがす|尋找|動作|N3
+逃|トウ|に(げる)|逃|逃げる|にげる|逃跑|動作|N3
+遊|ユウ|あそ(ぶ)|玩|遊ぶ|あそぶ|玩|動作|N3
+迷|メイ|まよ(う)|迷惑；迷路|迷う|まよう|迷路；猶豫|動作|N3
+夢|ム|ゆめ|夢|夢|ゆめ|夢|抽象|N3
+君|クン|きみ|你；君|君|きみ|你（對平輩晚輩）|人物|N3
+閉|ヘイ|し(める)・と(じる)|關閉|閉める|しめる|關上|動作|N3
+緒|ショ・チョ|お|開端；一起|一緒|いっしょ|一起|抽象|N3
+折|セツ|お(る)|折|折る|おる|折斷；摺|動作|N3
+草|ソウ|くさ|草|草|くさ|草|自然|N3
+暮|ボ|く(らす)|生活；傍晚|暮らす|くらす|過日子|動作|N3
+酒|シュ|さけ|酒|お酒|おさけ|酒|生活|N3
+悲|ヒ|かな(しい)|悲傷|悲しい|かなしい|悲傷的|形容|N3
+晴|セイ|は(れる)|晴|晴れる|はれる|放晴|自然|N3
+掛|—|か(ける)|掛；花費|掛ける|かける|掛；打（電話）|動作|N3
+到|トウ|—|到達|到着|とうちゃく|抵達|動作|N3
+寝|シン|ね(る)|睡|寝る|ねる|睡覺|動作|N3
+暗|アン|くら(い)|暗|暗い|くらい|暗的|形容|N3
+盗|トウ|ぬす(む)|偷|盗む|ぬすむ|偷|動作|N3
+吸|キュウ|す(う)|吸|吸う|すう|吸|動作|N3
+陽|ヨウ|—|太陽|太陽|たいよう|太陽|自然|N3
+御|ギョ・ゴ|おん|敬語接頭|御飯|ごはん|飯（另一寫法）|生活|N3
+歯|シ|は|牙齒|歯医者|はいしゃ|牙醫|身體|N3
+忘|ボウ|わす(れる)|忘記|忘れる|わすれる|忘記|動作|N3
+雪|セツ|ゆき|雪|大雪|おおゆき|大雪|自然|N3
+吹|スイ|ふ(く)|吹|吹く|ふく|吹|動作|N3
+娘|—|むすめ|女兒|娘|むすめ|女兒|人物|N3
+誤|ゴ|あやま(る)|錯誤|誤解|ごかい|誤會|抽象|N3
+洗|セン|あら(う)|洗|洗濯|せんたく|洗衣服|生活|N3
+慣|カン|な(れる)|習慣|習慣|しゅうかん|習慣|抽象|N3
+礼|レイ|—|禮|お礼|おれい|謝禮；道謝|社會|N3
+窓|ソウ|まど|窗|窓口|まどぐち|窗口|生活|N3
+昔|セキ|むかし|從前|昔|むかし|從前|時間|N3
+貧|ヒン・ビン|まず(しい)|貧窮|貧乏|びんぼう|貧窮|形容|N3
+怒|ド|おこ(る)・いか(る)|生氣|怒る|おこる|生氣|動作|N3
+泳|エイ|およ(ぐ)|游泳|水泳|すいえい|游泳|生活|N3
+祖|ソ|—|祖先|祖母|そぼ|祖母|人物|N3
+杯|ハイ|さかずき|杯|乾杯|かんぱい|乾杯|生活|N3
+疲|ヒ|つか(れる)|疲累|疲れる|つかれる|累|動作|N3
+皆|カイ|みな・みんな|大家|皆さん|みなさん|各位|人物|N3
+鳴|メイ|な(く)・な(る)|鳴叫；響|鳴る|なる|響|動作|N3
+腹|フク|はら|肚子|お腹|おなか|肚子|身體|N3
+煙|エン|けむり|煙|禁煙|きんえん|禁菸|生活|N3
+眠|ミン|ねむ(い)・ねむ(る)|睡眠|眠い|ねむい|想睡的|形容|N3
+怖|フ|こわ(い)|可怕|怖い|こわい|可怕的|形容|N3
+頂|チョウ|いただ(く)|頂；領受|頂く|いただく|領受；吃（謙讓）|動作|N3
+箱|—|はこ|箱子|箱|はこ|箱子|生活|N3
+晩|バン|—|晚上|今晩|こんばん|今晚|時間|N3
+寒|カン|さむ(い)|冷|寒い|さむい|冷的|形容|N3
+髪|ハツ|かみ|頭髮|髪|かみ|頭髮|身體|N3
+忙|ボウ|いそが(しい)|忙|忙しい|いそがしい|忙碌的|形容|N3
+才|サイ|—|才能；歲|天才|てんさい|天才|抽象|N3
+靴|カ|くつ|鞋|靴下|くつした|襪子|生活|N3
+恥|チ|は(ずかしい)|羞恥|恥ずかしい|はずかしい|害羞的；丟臉的|形容|N3
+偶|グウ|—|偶然|偶然|ぐうぜん|偶然|抽象|N3
+偉|イ|えら(い)|偉大|偉い|えらい|了不起的|形容|N3
+猫|ビョウ|ねこ|貓|子猫|こねこ|小貓|自然|N3
+幾|キ|いく|幾|幾つ|いくつ|幾個；幾歲|抽象|N3`.split('\n').map(l=>{const[k,on,kun,zh,ex,exr,exz,cat,lv]=l.split('|');return{k,on,kun,zh,ex,exr,exz,cat,lv:lv||'N5'}});
+const J={lv:'N5',q:'',sel:KJ[0]};
+const toHira=s=>s.replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60));
+function jPool(){
+  const q=toHira(J.q.trim().toLowerCase());
+  return KJ.filter(x=>(q||x.lv===J.lv)&&(!q||[x.k,x.zh,x.ex,x.exr,x.exz,toHira(x.on),x.kun.replace(/[()]/g,'')].some(f=>f.includes(q))));
+}
+const jDetail=x=>x?`<div class="jd"><div class="sq big"><span class="kk" lang="ja">${x.k}</span></div><p class="lvtag">${x.lv}・${x.cat}</p><dl><dt>中文</dt><dd>${x.zh}</dd><dt>音讀</dt><dd lang="ja">${x.on}</dd><dt>訓讀</dt><dd lang="ja">${x.kun}</dd></dl>${exRow(x.ex,x.exr,x.exz)}</div>`:'<p class="muted">沒有符合的漢字。</p>';
+function renderJ(){
+  const pool=jPool();if(!pool.includes(J.sel))J.sel=pool[0];
+  $('#jPrac').disabled=!pool.length;
+  $('#jGrid').innerHTML=pool.map(x=>`<button class="sq${J.q&&x.lv!=='N5'?' n4':''}" data-lv="${x.lv}" data-k="${x.k}" aria-pressed="${x===J.sel}" aria-label="${x.k} ${x.zh}"><span class="kk" lang="ja">${x.k}</span></button>`).join('')||'<p class="muted">找不到，換個關鍵字試試。</p>';
+  $('#jDet').innerHTML=jDetail(J.sel);
+}
+seg('jLv',J.lv,v=>{J.lv=v;renderJ()});
+$('#jQ').addEventListener('input',e=>{J.q=e.target.value;renderJ()});
+$('#jGrid').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;
+  J.sel=KJ.find(x=>x.k===b.dataset.k);$$('#jGrid [data-k]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#jDet').innerHTML=jDetail(J.sel);say(J.sel.ex);
+  if(innerWidth<860)$('#jDet').scrollIntoView({behavior:'smooth',block:'nearest'})});
+const qKanji=t=>{const ds=distinct(KJ,t,'exr');return{head:`<div class="word" lang="ja"><span class="kk">${t.ex}</span></div><p class="qcap">「${t.exz}」怎麼念？</p>`,choices:[t.exr,...ds.map(d=>d.exr)],lang:'ja',
+  note:`<button class="say sm" data-say="${t.ex}" aria-label="播放">${SPK}</button><span lang="ja">${t.ex}（${t.exr}）</span>＝${t.exz}<br><span class="muted">${t.k}：音讀 <span lang="ja">${t.on}</span>／訓讀 <span lang="ja">${t.kun}</span></span>`,review:rev(t.ex,t.exr,t.exz),after:()=>say(t.ex)}};
+const setKanji=(pool,n)=>shuf(pool).slice(0,n).map(qKanji);
+$('#jPrac').onclick=()=>startSet(J.q?'漢字・搜尋結果':'漢字・'+J.lv,()=>setKanji(jPool(),5));
+
+/* ---------- grammar ---------- */
+const G=[
+{t:'〜は〜です',s:'A 是 B',p:'名詞 は 名詞 です',d:'「は」標示句子的主題，當助詞時念 wa。「です」是禮貌的「是」。否定說「じゃありません」（較正式：ではありません），疑問句在句尾加「か」。',ex:[['私は学生です。','わたしはがくせいです。','我是學生。'],['これは本じゃありません。','これはほんじゃありません。','這不是書。'],['田中さんは先生ですか。','たなかさんはせんせいですか。','田中先生是老師嗎？']],q:[['私＿台湾人です。',['は','を','に','で'],'我是台灣人。'],['これ＿私の本です。',['は','を','へ','で'],'這是我的書。'],['山田さん＿医者です。',['は','を','で','へ'],'山田先生是醫生。']]},
+{t:'〜の〜',s:'A 的 B',p:'名詞 の 名詞',d:'「の」連接兩個名詞，大致等於中文的「的」，可以表示所屬、性質或內容。',ex:[['これは私の傘です。','これはわたしのかさです。','這是我的傘。'],['日本語の先生','にほんごのせんせい','日文老師']],q:[['これは田中さん＿車です。',['の','を','に','で'],'這是田中先生的車。'],['私＿母は医者です。',['の','を','に','で'],'我的媽媽是醫生。'],['日本語＿本を読みます。',['の','を','へ','が'],'讀日文的書。']]},
+{t:'〜を〜',s:'動作的對象',p:'名詞 を 動詞',d:'「を」標示動作的對象（受詞），念 o。',ex:[['毎朝コーヒーを飲みます。','まいあさコーヒーをのみます。','每天早上喝咖啡。'],['日本語を勉強します。','にほんごをべんきょうします。','學日文。']],q:[['パン＿食べます。',['を','で','へ','に'],'吃麵包。'],['毎晩テレビ＿見ます。',['を','に','で','へ'],'每天晚上看電視。'],['友達に手紙＿書きます。',['を','で','へ','の'],'寫信給朋友。']]},
+{t:'〜に〜',s:'時間點・目的地・位置',p:'時間 に／地點 に／對象 に',d:'「に」用途很多：具體的時間點（七時に）、移動的目的地（日本に行く）、存在的位置（机の上にある），以及動作的對象（友達に電話する）。',ex:[['七時に起きます。','しちじにおきます。','七點起床。'],['友達に電話します。','ともだちにでんわします。','打電話給朋友。']],q:[['毎日六時＿起きます。',['に','を','で','が'],'每天六點起床。'],['机の上＿猫がいます。',['に','を','で','へ'],'桌子上有貓。'],['来年、日本＿行きます。',['に','を','で','が'],'明年要去日本。']]},
+{t:'〜で〜',s:'動作地點・手段',p:'地點 で 動詞／工具 で 動詞',d:'「で」表示動作發生的地點，或使用的手段、工具、交通方式。單純「存在」的地點用「に」，有「動作」的地點用「で」。',ex:[['図書館で勉強します。','としょかんでべんきょうします。','在圖書館讀書。'],['電車で学校へ行きます。','でんしゃでがっこうへいきます。','搭電車去學校。']],q:[['バス＿会社へ行きます。',['で','を','が','の'],'搭公車去公司。'],['駅＿友達に会います。',['で','を','へ','が'],'在車站跟朋友見面。'],['レストラン＿昼ご飯を食べます。',['で','を','へ','が'],'在餐廳吃午餐。']]},
+{t:'〜へ〜',s:'移動的方向',p:'地點 へ 行きます／来ます／帰ります',d:'「へ」表示移動的方向，當助詞時念 e。和表示目的地的「に」大多可以互換。',ex:[['来月日本へ行きます。','らいげつにほんへいきます。','下個月要去日本。'],['何時に家へ帰りますか。','なんじにいえへかえりますか。','幾點回家？']],q:[['明日、東京＿行きます。',['へ','を','で','が'],'明天要去東京。'],['毎日、学校＿行きます。',['へ','を','で','が'],'每天去學校。'],['友達がうち＿来ます。',['へ','を','で','が'],'朋友要來我家。']]},
+{t:'〜が〜',s:'主語・喜好・能力',p:'名詞 が 好きです／分かります／あります',d:'「が」標示主語。描述喜好（好き）、能力（分かる・できる）、存在（ある・いる）或自然現象時，對象要用「が」，不能用「を」。',ex:[['私は猫が好きです。','わたしはねこがすきです。','我喜歡貓。'],['雨が降っています。','あめがふっています。','正在下雨。']],q:[['私は日本語＿分かります。',['が','を','で','へ'],'我懂日文。'],['あそこに犬＿います。',['が','を','で','へ'],'那裡有狗。'],['私はラーメン＿好きです。',['が','を','で','へ'],'我喜歡拉麵。']]},
+{t:'〜も〜',s:'也',p:'名詞 も',d:'「も」表示「也」，直接取代「は」「が」「を」的位置。',ex:[['私も学生です。','わたしもがくせいです。','我也是學生。'],['明日も雨です。','あしたもあめです。','明天也是雨天。']],q:[['田中さんは先生です。山田さん＿先生です。',['も','を','で','へ'],'田中先生是老師，山田先生也是老師。'],['私は学生です。友達＿学生です。',['も','を','で','へ'],'我是學生，朋友也是學生。'],['コーヒーを飲みます。紅茶＿飲みます。',['も','で','へ','が'],'喝咖啡，也喝紅茶。']]},
+{t:'〜と〜',s:'和・跟…一起',p:'名詞 と 名詞／人 と 動詞',d:'「と」連接名詞表示「和」，也可以表示一起做事的對象「跟…一起」。',ex:[['パンと牛乳を買いました。','パンとぎゅうにゅうをかいました。','買了麵包和牛奶。'],['友達と映画を見ます。','ともだちとえいがをみます。','和朋友一起看電影。']],q:[['家族＿旅行します。',['と','を','の','へ'],'和家人一起旅行。'],['母＿買い物に行きます。',['と','を','へ','に'],'和媽媽一起去買東西。'],['りんご＿みかんを買いました。',['と','を','で','へ'],'買了蘋果和橘子。']]},
+{t:'〜ます・〜ません・〜ました',s:'動詞的禮貌時態',p:'ます／ません／ました／ませんでした',d:'禮貌體動詞的四種形態：現在或未來肯定「ます」、否定「ません」、過去肯定「ました」、過去否定「ませんでした」。',ex:[['昨日、映画を見ました。','きのう、えいがをみました。','昨天看了電影。'],['今朝は何も食べませんでした。','けさはなにもたべませんでした。','今天早上什麼都沒吃。']],q:[['昨日、本を読み＿。',['ました','ます','ません','ましょう'],'昨天讀了書。'],['明日は学校へ行き＿。',['ません','ました','ませんでした','て'],'明天不去學校。'],['昨日は雨が降り＿。',['ました','ます','ません','ましょう'],'昨天下了雨。']]},
+{t:'〜たいです',s:'想要做…',p:'動詞ます形（去掉ます）＋ たいです',d:'表達自己想做的事。把「ます」換成「たいです」：行きます → 行きたいです。否定是「〜たくないです」。',ex:[['北海道へ行きたいです。','ほっかいどうへいきたいです。','我想去北海道。'],['何が食べたいですか。','なにがたべたいですか。','你想吃什麼？']],q:[['水が飲み＿です。',['たい','ます','て','ない'],'我想喝水。'],['新しい靴を買い＿です。',['たい','ます','て','ない'],'我想買新鞋子。'],['日本でラーメンを食べ＿です。',['たい','ます','て','る'],'想在日本吃拉麵。']]},
+{t:'〜てください',s:'請（做）…',p:'動詞て形 ＋ ください',d:'禮貌地請對方做某件事。動詞要先變成「て形」：待つ → 待って、言う → 言って、書く → 書いて、脱ぐ → 脱いで。',ex:[['ちょっと待ってください。','ちょっとまってください。','請稍等一下。'],['もう一度言ってください。','もういちどいってください。','請再說一次。']],q:[['ここに名前を書い＿ください。',['て','た','に','を'],'請在這裡寫上名字。'],['もう少しゆっくり話し＿ください。',['て','た','に','を'],'請再說慢一點。'],['ここで靴を脱い＿ください。',['で','て','た','に'],'請在這裡脫鞋。（脱ぐ → 脱いで）']]},
+{t:'〜ています',s:'正在…・持續狀態',p:'動詞て形 ＋ います',d:'表示動作正在進行（正在吃飯），或某種持續的狀態（在銀行工作、已經結婚）。',ex:[['今、ご飯を食べています。','いま、ごはんをたべています。','現在正在吃飯。'],['姉は銀行で働いています。','あねはぎんこうではたらいています。','姊姊在銀行工作。']],q:[['今、音楽を聞い＿います。',['て','た','に','で'],'現在正在聽音樂。'],['弟は今、寝＿います。',['て','で','た','に'],'弟弟現在正在睡覺。'],['子どもたちが公園で遊ん＿います。',['で','て','た','に'],'孩子們正在公園玩。（遊ぶ → 遊んで）']]},
+{t:'あります・います',s:'有・在',p:'場所 に 名詞 が あります（物）／います（人・動物）',d:'表示存在。沒有生命的東西用「あります」，人和動物用「います」。',ex:[['机の上に本があります。','つくえのうえにほんがあります。','桌子上有書。'],['公園に子どもがいます。','こうえんにこどもがいます。','公園裡有小孩。']],q:[['庭に犬が＿。',['います','あります','です','ます'],'院子裡有狗。'],['部屋にテレビが＿。',['あります','います','です','ます'],'房間裡有電視。'],['教室に先生が＿。',['います','あります','です','ます'],'教室裡有老師。']]},
+{t:'〜から',s:'因為…',p:'句子 ＋ から、句子',d:'「から」接在句子後面表示原因或理由，相當於「因為…所以…」。',ex:[['暑いですから、窓を開けます。','あついですから、まどをあけます。','因為很熱，所以要開窗。'],['時間がありませんから、タクシーで行きましょう。','じかんがありませんから、タクシーでいきましょう。','因為沒時間了，搭計程車去吧。']],q:[['雨が降っています＿、傘を持っていきます。',['から','まで','より','しか'],'因為在下雨，所以帶傘去。'],['お腹が空きました＿、何か食べましょう。',['から','まで','より','しか'],'肚子餓了，吃點東西吧。'],['明日はテストです＿、今晩勉強します。',['から','まで','より','しか'],'因為明天有考試，今晚要讀書。']]},
+{t:'い形容詞的變化',s:'否定・過去',p:'〜い → 〜くないです／〜かったです',d:'い形容詞否定：把字尾的「い」換成「くないです」；過去式換成「かったです」。特例：いい → よくないです、よかったです。',ex:[['このラーメンはあまり辛くないです。','このラーメンはあまりからくないです。','這碗拉麵不太辣。'],['昨日は寒かったです。','きのうはさむかったです。','昨天很冷。']],q:[['今日はあまり暑＿です。',['くない','いない','じゃない','かった'],'今天不太熱。'],['昨日のテストは難し＿です。',['かった','くない','いでした','くなかった'],'昨天的考試很難。'],['この部屋はあまり広＿です。',['くない','いない','じゃない','かった'],'這個房間不太寬敞。']]},
+{t:'〜ませんか・〜ましょう',s:'邀約・提議',p:'動詞ます形（去掉ます）＋ ませんか／ましょう',d:'「〜ませんか」是禮貌地邀請對方「要不要一起…？」，「〜ましょう」是「一起…吧」。',ex:[['一緒に昼ご飯を食べませんか。','いっしょにひるごはんをたべませんか。','要不要一起吃午餐？'],['ええ、食べましょう。','ええ、たべましょう。','好啊，一起吃吧。']],q:[['週末、一緒に映画を見＿か。',['ません','たい','て','る'],'週末要不要一起去看電影？'],['明日、一緒にお茶を飲み＿か。',['ません','たい','て','る'],'明天要不要一起喝茶？'],['疲れましたね。少し休み＿。',['ましょう','ません','たい','て'],'累了吧，稍微休息一下吧。']]},
+{t:'〜てもいいですか',s:'可以…嗎',p:'動詞て形 ＋ もいいですか',d:'詢問許可。回答可以說「ええ、どうぞ」（請），拒絕時常說「すみません、ちょっと…」。',ex:[['写真を撮ってもいいですか。','しゃしんをとってもいいですか。','可以拍照嗎？'],['ここに座ってもいいですか。','ここにすわってもいいですか。','可以坐這裡嗎？']],q:[['窓を開け＿もいいですか。',['て','た','に','で'],'可以開窗嗎？'],['このペンを使っ＿もいいですか。',['て','た','に','で'],'可以用這支筆嗎？'],['トイレに行っ＿もいいですか。',['て','た','に','で'],'可以去洗手間嗎？']]}
+];
+let gi=0;
+function renderG(){
+  $('#gList').innerHTML=G.map((p,i)=>`<button data-g="${i}" aria-pressed="${i===gi}"><span lang="ja">${p.t}</span><small>${p.s}</small></button>`).join('');
+  const p=G[gi];
+  $('#gDet').innerHTML=`<h3 class="gt" lang="ja">${p.t}</h3><p class="muted" style="margin:0 0 14px">${p.s}</p><p class="pat" lang="ja">${p.p}</p><p>${p.d}</p><h4>例句（點喇叭聽）</h4>${p.ex.map(e=>exRow(...e)).join('')}<div class="bar" style="margin:20px 0 0"><button class="btn pri" data-gq="one">小練習 3 題</button>${gi<G.length-1?`<button class="btn" data-gq="next">下一個文法</button>`:''}</div>`;
+}
+$('#gList').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;gi=+b.dataset.g;renderG();if(innerWidth<860)$('#gDet').scrollIntoView({behavior:'smooth',block:'start'})});
+const qGram=([pi,qi])=>{const[sent,opts,zh]=G[pi].q[qi],full=sent.replace('＿',opts[0]);
+  return{head:`<p class="sent" lang="ja">${esc(sent).replace('＿','<span class="blank">&#8203;</span>')}</p><p class="qcap">${zh}</p>`,choices:opts,lang:'ja',
+    note:`<button class="say sm" data-say="${full}" aria-label="播放">${SPK}</button><span lang="ja">${full}</span><br><span class="muted">文法：<span lang="ja">${G[pi].t}</span>（${G[pi].s}）</span>`,review:rev(full,G[pi].t,zh),after:()=>say(full)}};
+const allGram=()=>G.flatMap((p,pi)=>p.q.map((q,qi)=>[pi,qi]));
+$('#gDet').addEventListener('click',e=>{const b=e.target.closest('[data-gq]');if(!b)return;const m=b.dataset.gq;
+  if(m==='next'){gi++;renderG();$('#gDet').scrollIntoView({behavior:'smooth',block:'start'});return}
+  if(m==='one'){const i=gi;startSet(`文法・${G[i].t}`,()=>shuf(G[i].q.map((q,qi)=>[i,qi])).map(qGram))}
+  else startSet('文法綜合',()=>shuf(allGram()).slice(0,10).map(qGram))});
+
+/* ---------- listening ---------- */
+const VOC=`こんにちは|こんにちは|你好
+ありがとう|ありがとう|謝謝
+すみません|すみません|不好意思；對不起
+水|みず|水
+お茶|おちゃ|茶
+ご飯|ごはん|飯；一餐
+魚|さかな|魚
+肉|にく|肉
+野菜|やさい|蔬菜
+果物|くだもの|水果
+駅|えき|車站
+電車|でんしゃ|電車
+切符|きっぷ|車票
+空港|くうこう|機場
+病院|びょういん|醫院
+銀行|ぎんこう|銀行
+図書館|としょかん|圖書館
+会社|かいしゃ|公司
+学校|がっこう|學校
+部屋|へや|房間
+天気|てんき|天氣
+雨|あめ|雨
+雪|ゆき|雪
+春|はる|春天
+夏|なつ|夏天
+秋|あき|秋天
+冬|ふゆ|冬天
+朝|あさ|早上
+夜|よる|晚上
+今日|きょう|今天
+明日|あした|明天
+昨日|きのう|昨天
+友達|ともだち|朋友
+家族|かぞく|家人
+先生|せんせい|老師
+医者|いしゃ|醫生
+猫|ねこ|貓
+犬|いぬ|狗
+傘|かさ|雨傘
+時計|とけい|時鐘；手錶
+財布|さいふ|錢包
+写真|しゃしん|照片
+大きい|おおきい|大的
+小さい|ちいさい|小的
+高い|たかい|高的；貴的
+安い|やすい|便宜的
+暑い|あつい|（天氣）熱的
+寒い|さむい|（天氣）冷的
+おいしい|おいしい|好吃的
+楽しい|たのしい|愉快的
+忙しい|いそがしい|忙碌的
+静か|しずか|安靜的
+有名|ゆうめい|有名的
+好き|すき|喜歡
+食べる|たべる|吃
+飲む|のむ|喝
+行く|いく|去
+来る|くる|來
+帰る|かえる|回去
+買う|かう|買
+分かる|わかる|懂；明白
+寝る|ねる|睡覺
+起きる|おきる|起床
+働く|はたらく|工作
+勉強する|べんきょうする|讀書；學習
+いくらですか|いくらですか|多少錢？
+大丈夫|だいじょうぶ|沒問題；沒事`.split('\n').map(l=>{const[jp,kana,zh]=l.split('|');return{jp,kana,zh}});
+const GSENT=G.flatMap(p=>p.ex.map(([jp,kana,zh])=>({jp,kana,zh})));
+function setChoose(pool,n,wide){
+  return shuf(pool).slice(0,n).map(t=>{const ds=distinct(pool.length>=4?pool:VOC,t,'zh');
+    return{head:`<button class="playbig" data-say="${esc(t.jp)}" aria-label="播放">${SPK}</button><p class="qcap">聽完選出中文意思，可以一直重播</p>`,choices:[t.zh,...ds.map(d=>d.zh)],wide,init:()=>say(t.jp),
+      note:`<button class="say sm" data-say="${esc(t.jp)}" aria-label="播放">${SPK}</button><span lang="ja" style="font-size:20px">${esc(t.jp)}</span><br><span lang="ja" class="muted">${esc(t.kana)}</span>`,review:rev(t.jp,t.kana,t.zh)}});
+}
+function qPrice(){
+  const g=rnd([()=>ri(1,9)*100+ri(0,9)*10,()=>ri(1,9)*1000+ri(0,9)*100+ri(0,1)*ri(1,9)*10,()=>ri(1,5)*10000+ri(0,9)*1000,()=>ri(1,9)*100+ri(0,1)*50]);
+  const n=g(),sp=n+'円',show=n.toLocaleString()+' 日圓';
+  return{kind:'in',head:`<button class="playbig" data-say="${sp}" aria-label="播放">${SPK}</button><p class="qcap">聽到多少日圓？輸入數字</p>`,im:'numeric',ph:'例：3600',init:()=>say(sp),
+    check:v=>parseInt(v.replace(/[^\d]/g,''),10)===n,note:`正確答案：<b>${show}</b><br><button class="say sm" data-say="${sp}" aria-label="播放">${SPK}</button><span lang="ja">${sp}</span>`,
+    tips:'容易聽錯：さんびゃく(300)、ろっぴゃく(600)、はっぴゃく(800)、さんぜん(3000)、はっせん(8000)',review:rev(sp,'',show)}}
+function qTime(){
+  const h=ri(1,12),m=rnd([0,5,10,15,20,25,30,35,40,45,50,55]),sp=m===0?h+'時':m===30&&Math.random()<.5?h+'時半':h+'時'+m+'分',ans=h+':'+String(m).padStart(2,'0');
+  return{kind:'in',head:`<button class="playbig" data-say="${sp}" aria-label="播放">${SPK}</button><p class="qcap">聽到幾點幾分？</p>`,ph:'例：7:15',init:()=>say(sp),
+    check:v=>{const a=v.match(/^(\d{1,2})\s*[:：點点時时.\s]\s*(\d{1,2})?/),b=v.match(/^(\d{1,2})(\d{2})$/);
+      const hh=a?+a[1]:b?+b[1]:-1,mm=a?(a[2]?+a[2]:(/半/.test(v)?30:0)):b?+b[2]:-1;return hh===h&&mm===m},
+    note:`正確答案：<b>${ans}</b><br><button class="say sm" data-say="${sp}" aria-label="播放">${SPK}</button><span lang="ja">${sp}</span>`,
+    tips:'容易聽錯：よじ(4點)、しちじ(7點)、くじ(9點)、じゅっぷん(10分)、〜はん(半)',review:rev(sp,'',ans)}}
+const LSETS=[
+ {k:'w',name:'單字',d:'聽一個單字，選中文意思',make:()=>setChoose(VOC,5,false)},
+ {k:'s',name:'句子',d:'聽一句話，選中文意思',make:()=>setChoose(GSENT,5,true)},
+ {k:'p',name:'價格',d:'聽金額，輸入數字',make:()=>Array.from({length:5},qPrice)},
+ {k:'t',name:'時間',d:'聽幾點幾分，輸入時間',make:()=>Array.from({length:5},qTime)}];
+function renderL(){
+  const decks=S.imp.flatMap((d,i)=>[d.vocab.length>=4?{k:'iv'+i,name:d.name+'・單字',d:'Gemini 題庫',make:()=>setChoose(S.imp[i].vocab,5,false)}:null,d.sentences.length>=4?{k:'is'+i,name:d.name+'・句子',d:'Gemini 題庫',make:()=>setChoose(S.imp[i].sentences,5,true)}:null]).filter(Boolean);
+  L=[...LSETS,...decks];
+  $('#lCards').innerHTML=L.map((c,i)=>`<div class="lc"><span class="ic">${SPK}</span><b>${esc(c.name)}</b><span class="d">${esc(c.d)}</span><button class="btn pri" data-l="${i}">開始 5 題</button></div>`).join('');
+}
+let L=LSETS;
+$('#lCards').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;const c=L[+b.dataset.l];startSet('聽力・'+c.name,c.make)});
+
+/* ---------- JLPT mock (original questions in official N5 formats) ---------- */
+const MSEC={
+ y:['もんだい1　＿＿の ことばは ひらがなで どう かきますか。','漢字讀法','文字・語彙'],
+ h:['もんだい2　＿＿の ことばは どう かきますか。','漢字・片假名書寫','文字・語彙'],
+ b:['もんだい3　（　）に なにが はいりますか。','前後關係','文字・語彙'],
+ i:['もんだい4　＿＿の ぶんと だいたい おなじ いみの ぶんは どれですか。','近義替換','文字・語彙'],
+ g:['ぶんぽう もんだい1　（　）に 何を 入れますか。','文法形式','文法'],
+ n:['ぶんぽう もんだい2　★に 入る ものは どれですか。','句子組織（★排序）','文法'],
+ d:['どっかい　ぶんを よんで、しつもんに こたえて ください。','讀解','讀解'],
+ c:['ちょうかい　きいて、いちばん いい ものを えらんで ください。','聽解','聽解']};
+const M=[
+{s:'y',q:'[[山]]に のぼります。',c:['やま','かわ','うみ','そら'],e:'山＝やま（山）。'},
+{s:'y',q:'[[毎朝]] パンを たべます。',c:['まいあさ','まいにち','まいばん','けさ'],e:'毎朝＝まいあさ（每天早上）。'},
+{s:'y',q:'えきの [[北]]がわに ぎんこうが あります。',c:['きた','みなみ','にし','ひがし'],e:'北＝きた。南＝みなみ、西＝にし、東＝ひがし。'},
+{s:'y',q:'この かばんは [[高い]]です。',c:['たかい','やすい','ひくい','ながい'],e:'高い＝たかい（貴的；高的）。'},
+{s:'y',q:'[[先週]] ともだちに あいました。',c:['せんしゅう','ぜんしゅう','せんしゅ','ぜんしゅ'],e:'先週＝せんしゅう（上週），注意是長音「しゅう」。'},
+{s:'y',q:'この ほんは [[六百]]えんです。',c:['ろっぴゃく','ろくひゃく','ろくびゃく','ろっひゃく'],e:'600 念 ろっぴゃく，是音便變化，常考。'},
+{s:'y',q:'[[外国]]に いきたいです。',c:['がいこく','かいこく','がいごく','そとくに'],e:'外国＝がいこく（外國）。'},
+{s:'y',q:'[[父]]は かいしゃいんです。',c:['ちち','はは','あに','あね'],e:'父＝ちち（說自己的爸爸）。'},
+{s:'y',q:'まいばん [[九時]]に ねます。',c:['くじ','きゅうじ','くうじ','きゅじ'],e:'9 點念 くじ，不是 きゅうじ。'},
+{s:'y',q:'[[電車]]で がっこうへ いきます。',c:['でんしゃ','てんしゃ','でんじゃ','でんしや'],e:'電車＝でんしゃ，「しゃ」是拗音。'},
+{s:'h',q:'よる [[てれび]]を みます。',c:['テレビ','テルビ','テレヒ','テレビー'],e:'外來語用片假名：テレビ。'},
+{s:'h',q:'[[こーひー]]を のみませんか。',c:['コーヒー','コーヒ','コヒー','ユーヒー'],e:'コーヒー 有兩個長音「ー」。'},
+{s:'h',q:'[[みみ]]が いたいです。',c:['耳','目','口','手'],e:'耳＝みみ。目＝め、口＝くち、手＝て。'},
+{s:'h',q:'[[やすみ]]の 日に えいがを みます。',c:['休み','体み','木み','本み'],e:'休み：人＋木。「体」是身體，字形很像。'},
+{s:'h',q:'[[あめ]]が ふって います。',c:['雨','天','両','雲'],e:'雨＝あめ。'},
+{s:'h',q:'[[おおきい]] いえですね。',c:['大きい','太きい','犬きい','天きい'],e:'大きい。太、犬、天都是形近字。'},
+{s:'h',q:'えきの まえの [[ほてる]]に とまります。',c:['ホテル','ホテレ','ホラル','ボテル'],e:'ホテル（飯店）。'},
+{s:'h',q:'あの [[みせ]]は 9じからです。',c:['店','広','床','庁'],e:'店＝みせ。'},
+{s:'b',q:'さむいですから、まどを（　）ください。',c:['しめて','あけて','つけて','けして'],e:'冷所以「關窗」：しめる→しめて。'},
+{s:'b',q:'この りんごは 一つ 100（　）です。',c:['えん','まい','ほん','かい'],e:'價格用「円（えん）」。'},
+{s:'b',q:'あたまが いたいですから、（　）へ いきます。',c:['びょういん','ぎんこう','ゆうびんきょく','としょかん'],e:'頭痛去醫院：びょういん。'},
+{s:'b',q:'わたしは まいばん 11じに（　）。',c:['ねます','おきます','はいります','でかけます'],e:'每天晚上 11 點「睡覺」：ねます。'},
+{s:'b',q:'えんぴつを 2（　） かいました。',c:['ほん','まい','さつ','だい'],e:'細長的東西（鉛筆、筆、瓶子）用「本（ほん）」。'},
+{s:'b',q:'きのうは（　）でしたから、こうえんに いきませんでした。',c:['あめ','はれ','げんき','ひま'],e:'因為下雨所以沒去：あめ。'},
+{s:'b',q:'この へやは（　）ですね。だれも いません。',c:['しずか','にぎやか','げんき','じょうず'],e:'沒有人→很安靜：しずか。'},
+{s:'b',q:'ノートを 3（　） ください。',c:['さつ','ほん','ひき','こ'],e:'書、筆記本用「冊（さつ）」。'},
+{s:'i',q:'[[おととい]] デパートへ いきました。',c:['ふつか まえに デパートへ いきました。','きのう デパートへ いきました。','あした デパートへ いきます。','あさって デパートへ いきます。'],e:'おととい＝前天＝ふつか まえ（兩天前）。'},
+{s:'i',q:'[[この へやは くらいです]]。',c:['この へやは あかるくないです。','この へやは あかるいです。','この へやは せまくないです。','この へやは ひろいです。'],e:'くらい（暗）＝あかるくない（不亮）。'},
+{s:'i',q:'[[わたしは りょうりが へたです]]。',c:['わたしは りょうりが じょうずじゃ ありません。','わたしは りょうりが じょうずです。','わたしは りょうりが すきです。','わたしは りょうりが きらいです。'],e:'へた（不擅長）＝じょうずじゃない。注意「きらい」是討厭，意思不同。'},
+{s:'i',q:'[[あには きょうしです]]。',c:['あには がっこうで おしえて います。','あには がっこうで べんきょうして います。','あには びょういんで はたらいて います。','あには ぎんこうで はたらいて います。'],e:'きょうし（教師）＝在學校教書。'},
+{s:'i',q:'[[きょうは いそがしく ありません]]。',c:['きょうは ひまです。','きょうは やすみじゃ ありません。','きょうは いそがしいです。','きょうは げんきです。'],e:'不忙＝ひま（有空）。'},
+{s:'g',q:'わたしは まいにち バス（　） がっこうへ いきます。',c:['で','を','に','が'],e:'交通方式用「で」。'},
+{s:'g',q:'つくえの 上（　） ほんが あります。',c:['に','を','で','へ'],e:'存在的位置用「に」。'},
+{s:'g',q:'きのう デパートで くつ（　） かばんを かいました。',c:['と','に','で','が'],e:'「A と B」＝A 和 B。'},
+{s:'g',q:'A「この ケーキ、おいしいですね。」B「ええ、（　） おいしいです。」',c:['とても','あまり','ぜんぜん','すこしも'],e:'あまり、ぜんぜん、すこしも 後面都要接否定。'},
+{s:'g',q:'あした いっしょに えいがを（　）か。',c:['みません','みる','みて','みた'],e:'邀約：〜ませんか（要不要一起…）。'},
+{s:'g',q:'この へやは ひろくて（　）です。',c:['あかるい','あかるく','あかるくて','あかるかった'],e:'「〜くて」連接兩個形容詞，最後接「あかるいです」。'},
+{s:'g',q:'A「（　）が あなたの かさですか。」B「その くろいのです。」',c:['どれ','なに','だれ','どこ'],e:'從幾個東西裡問「哪一個」用 どれ。'},
+{s:'g',q:'すみません、ちょっと まって（　）。',c:['ください','あります','です','ます'],e:'て形＋ください＝請…。'},
+{s:'g',q:'わたしは 日本の アニメ（　） すきです。',c:['が','を','で','に'],e:'「〜が すきです」，好き 的對象用 が。'},
+{s:'g',q:'まいあさ シャワーを（　）から、かいしゃへ いきます。',c:['あびて','あびる','あびた','あびない'],e:'「て形＋から」＝做完…之後。'},
+{s:'n',q:'つくえの ＿ ＿ ★ ＿ あります。',c:['ほん','うえ','に','が'],full:'つくえの うえ に ほん が あります。',e:'順序：うえ → に → ほん → が。'},
+{s:'n',q:'A「あの ＿ ＿ ★ ＿ だれですか。」B「山田さんです。」',c:['ひと','めがねを','かけて いる','は'],full:'あの めがねを かけて いる ひと は だれですか。',e:'順序：めがねを → かけて いる → ひと → は。「戴眼鏡的人是誰？」'},
+{s:'n',q:'しゅくだいを ＿ ＿ ★ ＿ いきます。',c:['あそび','して','から','に'],full:'しゅくだいを して から あそび に いきます。',e:'順序：して → から → あそび → に。「做完功課再去玩」。'},
+{s:'n',q:'えきの ＿ ＿ ★ ＿ います。',c:['ともだちが','まえ','で','まって'],full:'えきの まえ で ともだちが まって います。',e:'順序：まえ → で → ともだちが → まって。'},
+{s:'n',q:'わたしは ＿ ＿ ★ ＿ なりたいです。',c:['いしゃ','しょうらい','びょういんの','に'],full:'わたしは しょうらい びょういんの いしゃ に なりたいです。',e:'順序：しょうらい → びょういんの → いしゃ → に。'},
+{s:'d',p:'たなかさんへ\nあしたの テストは 10じからです。きょうしつは 3かいの 302です。えんぴつと けしゴムを もって きて ください。じしょは つかいません。\nやまだ',q:'たなかさんは あした なにを もって いきますか。',c:['えんぴつと けしゴム','えんぴつと じしょ','けしゴムと じしょ','えんぴつと けしゴムと じしょ'],e:'文中說「じしょは つかいません」（不用字典）。'},
+{s:'d',p:'わたしは まいしゅう どようびに プールへ いきます。プールは うちから あるいて 15ふんです。きのうは あめでしたから、バスで いきました。プールの あとで、ともだちと ラーメンを たべました。',q:'きのう どうやって プールへ いきましたか。',c:['バスで いきました。','あるいて いきました。','じてんしゃで いきました。','ともだちの くるまで いきました。'],e:'平常走路，但昨天下雨所以搭公車。'},
+{s:'d',p:'さくら としょかん\n月・火・木・金よう日　9:00〜19:00\n土・日よう日　10:00〜17:00\n水よう日は やすみです。',q:'土よう日は なんじから はいれますか。',c:['10じ','9じ','5じ','7じ'],e:'週末 10:00〜17:00。'},
+{s:'c',a:'おはようございます。',c:['おはようございます。','こんばんは。','おやすみなさい。','いただきます。'],e:'早上打招呼，回一樣的「おはようございます」。'},
+{s:'c',a:'これ、どうぞ。',c:['ありがとうございます。','いただきました。','ごちそうさまでした。','いってきます。'],e:'別人給你東西說「どうぞ」，回「ありがとうございます」。'},
+{s:'c',a:'いってきます。',c:['いってらっしゃい。','ただいま。','おかえりなさい。','いってきます。'],e:'出門的人說いってきます，送行的人回いってらっしゃい。'},
+{s:'c',a:'すみません、いま なんじですか。',c:['3じはんです。','3かいです。','3にんです。','3ばんです。'],e:'問時間，回「〜じ」。'},
+{s:'c',a:'おげんきですか。',c:['はい、げんきです。','はい、そうです。','いいえ、ちがいます。','はい、どうぞ。'],e:'「你好嗎？」→「はい、げんきです」。'},
+{s:'c',a:'あしたの パーティーは 7じからです。わたしは 6じはんに いきます。',q:'この ひとは なんじに いきますか。',c:['6じはん','7じ','6じ','7じはん'],e:'派對 7 點開始，這個人 6 點半去。'},
+{s:'c',a:'きょうは あついですね。つめたい ジュースを ふたつ ください。',q:'なにを いくつ かいますか。',c:['ジュースを 2つ','ジュースを 1つ','コーヒーを 2つ','おちゃを 2つ'],e:'つめたい ジュースを ふたつ（兩杯冰果汁）。'},
+{s:'c',a:'としょかんは えきの となりです。ぎんこうの まえじゃ ありません。',q:'としょかんは どこですか。',c:['えきの となり','ぎんこうの まえ','えきの まえ','ぎんこうの となり'],e:'圖書館在車站隔壁。'}
+];
+const mk=s=>esc(s).replace(/\n/g,'<br>').replace(/\[\[(.+?)\]\]/g,'<u class="ul">$1</u>').replace(/★/g,'<span class="slot star">★</span>').replace(/＿/g,'<span class="slot"></span>');
+const plain=s=>esc(s).replace(/\[\[(.+?)\]\]/g,'<u>$1</u>');
+function qMock(m){
+  const sec=MSEC[m.s];let body;
+  if(m.s==='d')body=`<div class="passage" lang="ja">${mk(m.p)}</div><p class="sent sm" lang="ja">${mk(m.q)}</p>`;
+  else if(m.s==='c')body=`<button class="playbig" data-say="${esc(m.a)}" aria-label="播放">${SPK}</button><p class="qcap">${m.q?`<span lang="ja" style="font-size:19px;color:var(--ink)">${esc(m.q)}</span>`:'聽完，選出最適合的回答'}</p>`;
+  else body=`<p class="sent" lang="ja">${mk(m.q)}</p>`;
+  const wide=['i','d'].includes(m.s)||m.c.some(c=>c.length>9);
+  return{cat:sec[2],head:`<p class="mtag"><span lang="ja">${sec[0]}</span><br><span class="muted">${sec[1]}</span></p>${body}`,choices:m.c,lang:'ja',wide,
+    init:m.s==='c'?()=>say(m.a):null,
+    note:(m.s==='c'?`<button class="say sm" data-say="${esc(m.a)}" aria-label="播放">${SPK}</button><span lang="ja">${esc(m.a)}</span><br>`:'')+(m.full?`<span lang="ja">${esc(m.full)}</span><br>`:'')+esc(m.e),
+    review:`<div class="rv"><div lang="ja">${m.s==='c'?'（聽解）'+esc(m.a):m.s==='d'?esc(m.q):plain(m.q)}</div><div>正解：<b lang="ja">${esc(m.c[0])}</b></div><div class="muted">${esc(m.e)}</div></div>`};
+}
+const mBy=s=>M.filter(m=>m.s===s);
+const MPLAN={y:3,h:2,b:3,i:2,g:4,n:2,d:2,c:2};
+$('#mFull').onclick=()=>startSet('JLPT N5 模擬小考',()=>Object.entries(MPLAN).flatMap(([s,n])=>shuf(mBy(s)).slice(0,n).map(qMock)));
+$('#mCards').innerHTML=Object.keys(MSEC).map(s=>`<button class="chip" data-m="${s}">${MSEC[s][1]}</button>`).join('');
+$('#mCards').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;const s=b.dataset.m;startSet('JLPT N5・'+MSEC[s][1],()=>shuf(mBy(s)).slice(0,10).map(qMock))});
+
+/* ---------- daily ---------- */
+$('#hDaily').onclick=()=>startSet('今日小練習',()=>[
+  ...setKana(KANA.filter(x=>x.g!=='y'),3,'mix'),...setKanji(KJ,2),...shuf(allGram()).slice(0,3).map(qGram),...setChoose(VOC.concat(S.imp.flatMap(d=>d.vocab)),2,false)
+],()=>{S.daily=today();save()});
+
+/* ---------- import ---------- */
+function iPrompt(){
+  const topic=$('#iTopic').value.trim()||'日常生活',lv=$('#iLv').value,nv=$('#iNv').value,ns=$('#iNs').value;
+  $('#iPrompt').textContent=`請當我的日文老師。幫我產生主題「${topic}」、JLPT ${lv} 程度的學習資料：${nv} 個單字、${ns} 個例句。
+規則：
+1. 只輸出一個 JSON 物件，不要任何其他說明文字。
+2. 中文翻譯請用台灣繁體中文。
+3. kana 欄位用平假名寫出完整讀音（外來語用片假名）。
+4. 例句要自然、日常，盡量用到上面的單字。
+格式：
+{"name":"${topic} ${lv}","vocab":[{"jp":"切符","kana":"きっぷ","zh":"車票"}],"sentences":[{"jp":"切符はどこで買えますか。","kana":"きっぷはどこでかえますか。","zh":"車票在哪裡買得到？"}]}`;
+}
+['iTopic','iLv','iNv','iNs'].forEach(id=>$('#'+id).addEventListener('input',iPrompt));
+$('#iCopy').onclick=()=>{const txt=$('#iPrompt').textContent;
+  const fallback=()=>{const r=document.createRange();r.selectNodeContents($('#iPrompt'));const s=getSelection();s.removeAllRanges();s.addRange(r);toast('已幫你選取提示詞，請按 Ctrl+C／⌘C 複製')};
+  try{navigator.clipboard.writeText(txt).then(()=>toast('已複製，貼到 Gemini 就可以了'),fallback)}catch(e){fallback()}};
+const clean=a=>(Array.isArray(a)?a:[]).filter(x=>x&&typeof x.jp==='string'&&typeof x.zh==='string'&&x.jp.trim()&&x.zh.trim()).slice(0,500).map(x=>({jp:x.jp.trim().slice(0,200),kana:String(x.kana||'').trim().slice(0,200),zh:x.zh.trim().slice(0,200)}));
+$('#iGo').onclick=()=>{
+  let raw=$('#iText').value.trim();const msg=$('#iMsg');
+  if(!raw){msg.textContent='請先貼上 Gemini 的回答。';return}
+  raw=raw.replace(/```(?:json)?/gi,'');const a=raw.indexOf('{'),b=raw.lastIndexOf('}');
+  let d;try{d=JSON.parse(raw.slice(a,b+1))}catch(e){msg.textContent='讀不懂這段內容，請確認貼的是完整的回答（從 { 到 }）。';return}
+  const vocab=clean(d.vocab),sentences=clean(d.sentences);
+  if(!vocab.length&&!sentences.length){msg.textContent='沒有找到單字或例句。';return}
+  S.imp.push({id:rid(),name:String(d.name||'Gemini 題庫').slice(0,60),vocab,sentences});save();
+  $('#iText').value='';msg.textContent=`已匯入 ${vocab.length} 個單字、${sentences.length} 個例句，到「聽力」就能練習。`;renderDecks();renderL();
+};
+function renderDecks(){
+  const el=$('#iDecks');
+  if(!S.imp.length){el.innerHTML='';return}
+  el.innerHTML='<h4>已匯入</h4>'+S.imp.map((d,i)=>`<details class="deck"><summary><b>${esc(d.name)}</b><span class="muted">${d.vocab.length} 個單字・${d.sentences.length} 個例句</span></summary><div class="dl">${[...d.vocab,...d.sentences].map(v=>exRow(v.jp,v.kana,v.zh)).join('')}</div><button class="btn" data-del="${i}">刪除這個題庫</button></details>`).join('');
+}
+$('#iDecks').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;
+  if(!b.dataset.armed){b.dataset.armed=1;b.textContent='再按一次確認刪除';setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent='刪除這個題庫'}},3000);return}
+  const gone=S.imp.splice(+b.dataset.del,1)[0];save();renderDecks();renderL();
+  if(cloud&&gone&&gone.up)deckRef(gone.id).delete().catch(()=>{})});
+
+/* ---------- cloud sync (Claude artifact db, per-person private) ---------- */
+const SYNC_NUM=['dAns','dOk','ans','ok','streak'],SYNC_STR=['day','daily'];
+let cloud=null,pushT=0,pushing=false,dirty=false;
+const rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+S.imp.forEach(d=>{if(!d.id)d.id=rid()});
+function setSync(st,txt){const el=$('#sync');el.dataset.s=st;el.textContent=txt}
+const deckRef=id=>cloud.col.doc('deck_'+id);
+const deckBody=d=>({name:d.name,vocab:d.vocab,sentences:d.sentences});
+function progBody(){const o={upd:S.upd||0,rate:S.rate,miss:S.miss,decks:S.imp.map(d=>d.id)};SYNC_NUM.concat(SYNC_STR).forEach(k=>o[k]=S[k]);return o}
+function schedulePush(){if(!cloud)return;clearTimeout(pushT);pushT=setTimeout(push,1200)}
+async function push(){
+  if(!cloud)return;if(pushing){dirty=true;return}pushing=true;setSync('busy','同步中…');
+  try{for(const d of S.imp)if(!d.up){await deckRef(d.id).set(deckBody(d));d.up=true;saveLocal()}
+    await cloud.prog.set(progBody());setSync('ok','已同步')}catch(e){syncErr(e)}
+  pushing=false;if(dirty){dirty=false;push()}
+}
+function syncErr(e){
+  const c=e&&e.code;
+  if(c==='quota_exceeded'){setSync('warn','雲端空間已滿');toast('雲端空間已滿，請刪除一些匯入的題庫')}
+  else if(['invalid_argument','not_granted','revoked','capability_disabled','capability_removed'].includes(c)){cloud=null;setSync('off','只存在這台裝置')}
+  else{setSync('warn','同步暫時失敗');clearTimeout(pushT);pushT=setTimeout(push,6000)}
+}
+function cleanRemote(r){
+  const o={};SYNC_NUM.forEach(k=>{if(Number.isFinite(+r[k]))o[k]=+r[k]});SYNC_STR.forEach(k=>{if(typeof r[k]==='string')o[k]=r[k]});
+  if(r.rate===0.7||r.rate===0.95)o.rate=r.rate;
+  o.miss={};if(r.miss&&typeof r.miss==='object')for(const[k,v]of Object.entries(r.miss))if(KANA.some(x=>x.h===k)&&+v>0)o.miss[k]=Math.min(99,+v|0);
+  o.decks=Array.isArray(r.decks)?r.decks.filter(x=>typeof x==='string'&&/^[a-z0-9]+$/.test(x)):[];
+  o.upd=+r.upd||0;return o;
+}
+async function fetchDecks(ids){
+  const out=[];
+  for(const id of ids){const local=S.imp.find(d=>d.id===id);if(local){out.push(local);continue}
+    try{const s=await deckRef(id).get();if(s.exists){const b=s.data();out.push({id,up:true,name:String(b.name||'Gemini 題庫').slice(0,60),vocab:clean(b.vocab),sentences:clean(b.sentences)})}}catch(e){}}
+  return out;
+}
+function redrawAll(){$$('#ovRate button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===String(S.rate)));drawHome();renderDecks();renderL()}
+async function applyRemote(raw){
+  const r=cleanRemote(raw);
+  SYNC_NUM.concat(SYNC_STR,['rate']).forEach(k=>{if(k in r)S[k]=r[k]});S.miss=r.miss;
+  const decks=await fetchDecks(r.decks);S.imp=decks.concat(S.imp.filter(d=>!d.up&&!r.decks.includes(d.id)));
+  S.upd=r.upd;saveLocal();redrawAll();
+}
+async function mergeFirst(raw){
+  const r=cleanRemote(raw);
+  if((r.ans||0)>=(S.ans||0)){SYNC_NUM.concat(SYNC_STR,['rate']).forEach(k=>{if(k in r)S[k]=r[k]})}
+  for(const[k,v]of Object.entries(r.miss))S.miss[k]=Math.max(S.miss[k]||0,v);
+  const remote=await fetchDecks(r.decks);S.imp=remote.concat(S.imp.filter(d=>!r.decks.includes(d.id)));
+  S.upd=Date.now();saveLocal();redrawAll();
+}
+(async()=>{
+  if(!window.claude||typeof window.claude.use!=='function'){setSync('off','只存在這台裝置');return}
+  setSync('busy','連線中…');
+  let db=null,user=null;
+  try{[db,user]=await Promise.all([window.claude.use('db'),window.claude.use('user')])}catch(e){}
+  let uid=null;try{uid=user?await user.id():null}catch(e){}
+  if(!db||!uid){setSync('off','只存在這台裝置');return}
+  try{const col=db.collection('data/users/'+uid);cloud={col,prog:col.doc('progress')}}catch(e){setSync('off','只存在這台裝置');return}
+  const timer=setTimeout(()=>setSync('warn','暫時連不上雲端'),10000);
+  try{
+    const snap=await cloud.prog.get();clearTimeout(timer);
+    if(snap.exists){const r=snap.data();
+      if(!S.synced)await mergeFirst(r);
+      else if((+r.upd||0)>(S.upd||0))await applyRemote(r);}
+    S.synced=true;saveLocal();await push();
+    cloud.prog.onSnapshot(s=>{if(!s.exists||s.metadata.hasPendingWrites)return;const r=s.data();if((+r.upd||0)>(S.upd||0))applyRemote(r)},syncErr);
+  }catch(e){clearTimeout(timer);syncErr(e)}
+})();
+
+/* ---------- routing ---------- */
+const VIEWS=['home','kana','kanji','grammar','listening','mock'];
+function show(v){
+  if(!VIEWS.includes(v))v='home';
+  VIEWS.forEach(x=>{$('#'+x).hidden=x!==v;$(`.tab[data-v="${x}"]`).setAttribute('aria-selected',x===v)});
+  if(v==='home')drawHome();
+  try{syn&&syn.cancel()}catch(e){}
+}
+$$('.tab').forEach(t=>t.addEventListener('click',()=>{if(location.hash.slice(1)===t.dataset.v)show(t.dataset.v);else location.hash=t.dataset.v}));
+addEventListener('hashchange',()=>{if(R)closeSet();show(location.hash.slice(1));scrollTo(0,0)});
+
+kTable();renderJ();renderG();renderL();iPrompt();renderDecks();drawHome();
+show(location.hash.slice(1));
+}
+</script>
+</body>
+</html>
